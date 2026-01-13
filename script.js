@@ -1,280 +1,1088 @@
-// Portfolio Data - 6 projects for EVERY category (6×6 = 36 total)
+// =========================================== //
+// PORTFOLIO DATA - FIXED WITH CORRECT CATEGORIES
+// =========================================== //
+
 const portfolioItemsData = [
-    // --- Motion Graphics (6 Projects) ---
-    { 
-        title: "Dynamic Motion Reel 2024", 
-        category: "motion", 
-        image: "images/motion-01.mp4", 
-        type: "video", 
-        description: "Showcasing advanced motion graphics techniques and visual effects"
-    },
-    { 
-        title: "Product Launch Animation", 
-        category: "motion", 
-        image: "images/motion-02.mp4", 
-        type: "video", 
-        description: "Animated explainer video for tech product launch"
-    },
-    { 
-        title: "Brand Identity Motion", 
-        category: "motion", 
-        image: "images/motion-03.mp4", 
-        type: "video", 
-        description: "Logo animation and brand motion graphics package"
-    },
-    { 
-        title: "Epic Boxing Match Animation", 
-        category: "motion", 
-        image: "images/motion-04.mp4", 
-        type: "video", 
-        description: "Animated content for epic boxing match"
-    },
-    { 
-        title: "Typography in Motion", 
-        category: "motion", 
-        image: "images/motion-05.mp4", 
-        type: "video", 
-        description: "Kinetic typography and text animation showcase"
-    },
-    { 
-        title: "Corporate Presentation", 
-        category: "motion", 
-        image: "images/motion-06.mp4", 
-        type: "video", 
-        description: "Professional motion graphics for corporate presentation"
-    },
+    { title: "Dynamic Motion Reel 2024", category: "motion", image: "images/motion-01.webm", type: "video", description: "Showcasing advanced motion graphics techniques" },
+    { title: "Product Launch Animation", category: "motion", image: "images/motion-02.webm", type: "video", description: "Animated explainer video for tech product launch" },
+    { title: "Brand Identity Motion", category: "motion", image: "images/motion-03.webm", type: "video", description: "Logo animation and brand motion graphics package" },
+    { title: "Epic Boxing Match Animation", category: "motion", image: "images/motion-04.webm", type: "video", description: "Animated content for epic boxing match" },
+    { title: "Typography in Motion", category: "motion", image: "images/motion-05.webm", type: "video", description: "Kinetic typography and text animation showcase" },
+    { title: "Fight Night", category: "motion", image: "images/motion-06.webm", type: "video", description: "Professional motion graphics for fight night event" },
+    { title: "Retail Promotion Design", category: "promotional-flyer", image: "images/promo-01.webp", description: "promotional flyer for retail sale campaign" },
+    { title: "Service Launch Campaign", category: "promotional-flyer", image: "images/promo-02.webp", description: "Professional flyer for new service introduction" },
+    { title: "Exquisite-Design", category: "promotional-flyer", image: "images/promo-03.webp", description: "Motivational flyer design for resturant" },
+    { title: "PREMIUM POP-UP SHOW", category: "promotional-flyer", image: "images/promo-04.webp", description: "Elegant flyer for premium pop-up show" },
+    { title: "Mobliz Empire", category: "promotional-flyer", image: "images/promo-05.webp", description: "Mobliz Empire Delivers an Explosive weekly showcase" },
+    { title: "Product Sale Campaign", category: "promotional-flyer", image: "images/promo-06.webp", description: "Vibrant promotional design for product sales" },
+    { title: "Birthday Celebration", category: "birthday-flyer", image: "images/bday-01.webp", description: "Elegant invitation for birthday celebration" },
+    { title: "Adults Party Invitation", category: "birthday-flyer", image: "images/bday-02.webp", description: "Colorful and fun birthday party flyer design" },
+    { title: "Golden Anniversary Design", category: "birthday-flyer", image: "images/bday-03.webp", description: "Sophisticated 30th birthday invitation design" },
+    { title: "Neon Birthday Theme", category: "birthday-flyer", image: "images/bday-04.webp", description: "elegant invitation for 60th birthday celebration" },
+    { title: "Modern Digital Invite", category: "birthday-flyer", image: "images/bday-05.webp", description: "Clean and modern digital birthday invitation" },
+    { title: "Luxury Birthday Event", category: "birthday-flyer", image: "images/bday-06.webp", description: "Premium design for luxury birthday celebration" },
+    { title: "Club Night Event", category: "event-flyer", image: "images/event-01.webp", description: "invitation for tucute entertainment club night event" },
+    { title: "Amapiano Event", category: "event-flyer", image: "images/event-02.webp", description: "invitation for amapiano rule event" },
+    { title: "POOL LAUNCH EVENT", category: "event-flyer", image: "images/event-03.webp", description: "invitation of 6years aniniversary pool launch" },
+    { title: "FEST EVENT", category: "event-flyer", image: "images/event-04.webp", description: "Informative flyer for fest event" },
+    { title: "UNLEASHED/BIRTHDAY PARTY", category: "event-flyer", image: "images/event-05.webp", description: "invitation for unleashed/birthday party" },
+    { title: "Baddies Ballers", category: "event-flyer", image: "images/event-06.webp", description: "invitation for baddies ballers event" },
+    { title: "Weekend DJ Night", category: "club-flyer", image: "images/club-01.webp", description: "Energetic flyer for Friday night club event" },
+    { title: "VIP Exclusive Night", category: "club-flyer", image: "images/club-02.webp", description: "Premium design for exclusive VIP club night" },
+    { title: "Summer Pool Party", category: "club-flyer", image: "images/club-03.webp", description: "Vibrant design for summer pool party event" },
+    { title: "Retro Theme Night", category: "club-flyer", image: "images/club-04.webp", description: "Nostalgic retro-themed club night design" },
+    { title: "moblizz empire", category: "club-flyer", image: "images/club-05.webp", description: "dj performance party" },
+    { title: "special guest", category: "club-flyer", image: "images/club-06.webp", description: "invitation for fun night" },
+    { title: "Tech Startup Identity", category: "logo", image: "images/logo-01.webp", description: "Minimalist logo design for technology startup" },
+    { title: "Creative Agency Branding", category: "logo", image: "images/logo-02.webp", description: "Handcrafted logo for creative design agency" },
+    { title: "Modern Business Logo", category: "logo", image: "images/logo-03.webp", description: "Geometric logo design for contemporary business" },
+    { title: "Fashion Brand Logo", category: "logo", image: "images/logo-04.webp", description: "Elegant logo design for fashion brand identity" },
+    { title: "Restaurant Branding", category: "logo", image: "images/logo-05.webp", description: "Appetizing logo design for restaurant business" },
+    { title: "Healthcare Identity", category: "logo", image: "images/logo-06.webp", description: "Trustworthy logo design for healthcare organization" }
+];
 
-    // --- Promotional Flyer (6 Projects) ---
-    { 
-        title: "Retail Promotion Design", 
-        category: "promotional-flyer", 
-        image: "images/promo-01.jpg", 
-        description: "Eye-catching promotional flyer for retail sale campaign"
-    },
-    { 
-        title: "Service Launch Campaign", 
-        category: "promotional-flyer", 
-        image: "images/promo-02.jpg", 
-        description: "Professional flyer for new service introduction"
-    },
-    { 
-        title: "PROMOTIONAL-FLYER FOR RESTURANT", 
-        category: "promotional-flyer", 
-        image: "images/promo-03.jpg", 
-        description: "Motivational flyer design for resturant"
-    },
-    { 
-        title: "PREMIUM POP-UP SHOW", 
-        category: "promotional-flyer", 
-        image: "images/promo-04.jpg", 
-        description: "Elegant flyer for premium pop-up show"
-    },
-    { 
-        title: "Business Consultation", 
-        category: "promotional-flyer", 
-        image: "images/promo-05.jpg", 
-        description: "Corporate business master-card for vip"
-    },
-    { 
-        title: "Product Sale Campaign", 
-        category: "promotional-flyer", 
-        image: "images/promo-06.jpg", 
-        description: "Vibrant promotional design for product sales"
-    },
-    
-    // --- Birthday Flyer (6 Projects) ---
-    { 
-        title: "Milestone Birthday Celebration", 
-        category: "birthday-flyer", 
-        image: "images/bday-01.jpg", 
-        description: "Elegant invitation for  birthday celebration"
-    },
-    { 
-        title: "Adults Party Invitation", 
-        category: "birthday-flyer", 
-        image: "images/bday-02.jpg", 
-        description: "Colorful and fun birthday party flyer design"
-    },
-    { 
-        title: "Golden Anniversary Design", 
-        category: "birthday-flyer", 
-        image: "images/bday-03.jpg", 
-        description: "Sophisticated 30th birthday invitation design"
-    },
-    { 
-        title: "Neon Birthday Theme", 
-        category: "birthday-flyer", 
-        image: "images/bday-04.jpg", 
-        description: "elegant invitation for 60th birthday celebration"
-    },
-    { 
-        title: "Modern Digital Invite", 
-        category: "birthday-flyer", 
-        image: "images/bday-05.jpg", 
-        description: "Clean and modern digital birthday invitation"
-    },
-    { 
-        title: "Luxury Birthday Event", 
-        category: "birthday-flyer", 
-        image: "images/bday-06.jpg", 
-        description: "Premium design for luxury birthday celebration"
-    },
+// =========================================== //
+// PERFORMANCE OPTIMIZATIONS
+// =========================================== //
 
-    // --- Event Flyer (6 Projects) ---
-    { 
-        title: "Club Night Event", 
-        category: "event-flyer", 
-        image: "images/event-01.jpg", 
-        description: "invitation for tucute entertainment club night event"
-    },
-    { 
-        title: "Amapiano Event", 
-        category: "event-flyer", 
-        image: "images/event-02.jpg", 
-        description: "invitation for amapiano rule event"
-    },
-    { 
-        title: "POOL LAUNCH EVENT", 
-        category: "event-flyer", 
-        image: "images/event-03.jpg", 
-        description: "invitation of 6years aniniversary pool launch"
-    },
-    { 
-        title: "FEST EVENT", 
-        category: "event-flyer", 
-        image: "images/event-04.jpg", 
-        description: "Informative flyer for fest event"
-    },
-    { 
-        title: "UNLEASHED/BIRTHDAY PARTY", 
-        category: "event-flyer", 
-        image: "images/event-05.jpg", 
-        description: "invitation for unleashed/birthday party"
-    },
-    { 
-        title: "ART EXHIBITION", 
-        category: "event-flyer", 
-        image: "images/event-06.jpg", 
-        description: "invitation for creative poster for contemporary art exhibition"
-    },
+// RAF Throttle
+const rafThrottle = (callback) => {
+    let requestId = null;
+    return (...args) => {
+        if (requestId === null) {
+            requestId = requestAnimationFrame(() => {
+                callback(...args);
+                requestId = null;
+            });
+        }
+    };
+};
 
-    // --- Club Flyer (6 Projects) ---
-    { 
-        title: "Weekend DJ Night", 
-        category: "club-flyer", 
-        image: "images/club-01.jpg", 
-        description: "Energetic flyer for Friday night club event"
-    },
-    { 
-        title: "VIP Exclusive Night", 
-        category: "club-flyer", 
-        image: "images/club-02.jpg", 
-        description: "Premium design for exclusive VIP club night"
-    },
-    { 
-        title: "Summer Pool Party", 
-        category: "club-flyer", 
-        image: "images/club-03.jpg", 
-        description: "Vibrant design for summer pool party event"
-    },
-    { 
-        title: "Retro Theme Night", 
-        category: "club-flyer", 
-        image: "images/club-04.jpg", 
-        description: "Nostalgic retro-themed club night design"
-    },
-    { 
-        title: "moblizz empire", 
-        category: "club-flyer", 
-        image: "images/club-05.jpg", 
-        description: "dj performance party"
-    },
-    { 
-        title: "special guest", 
-        category: "club-flyer", 
-        image: "images/club-06.jpg", 
-        description: "invitation for fun night"
-    },
+// Debounce
+const debounce = (func, wait) => {
+    let timeout;
+    return (...args) => {
+        clearTimeout(timeout);
+        timeout = setTimeout(() => func.apply(this, args), wait);
+    };
+};
 
-    // --- Logo Design (6 Projects) ---
-    { 
-        title: "Tech Startup Identity", 
-        category: "logo", 
-        image: "images/logo-01.jpg", 
-        description: "Minimalist logo design for technology startup"
-    },
-    { 
-        title: "Creative Agency Branding", 
-        category: "logo", 
-        image: "images/logo-02.jpg", 
-        description: "Handcrafted logo for creative design agency"
-    },
-    { 
-        title: "Modern Business Logo", 
-        category: "logo", 
-        image: "images/logo-03.jpg", 
-        description: "Geometric logo design for contemporary business"
-    },
-    { 
-        title: "Fashion Brand Logo", 
-        category: "logo", 
-        image: "images/logo-04.jpg", 
-        description: "Elegant logo design for fashion brand identity"
-    },
-    { 
-        title: "Restaurant Branding", 
-        category: "logo", 
-        image: "images/logo-05.jpg", 
-        description: "Appetizing logo design for restaurant business"
-    },
-    { 
-        title: "Healthcare Identity", 
-        category: "logo", 
-        image: "images/logo-06.jpg", 
-        description: "Trustworthy logo design for healthcare organization"
+// Optimized Media Loader
+class PerformanceLoader {
+    constructor() {
+        this.mediaCache = new Map();
+        this.videoObserver = null;
+        this.playingVideos = new Set();
+        this.loadedVideos = new Set();
     }
-];
+    
+    preloadCriticalMedia() {
+        // Preload critical images
+        const criticalImages = [
+            'images/passport.jpg',
+            'images/maseo-logo.png'
+        ];
+        
+        criticalImages.forEach(src => {
+            if (!this.mediaCache.has(src)) {
+                const img = new Image();
+                img.src = src;
+                this.mediaCache.set(src, img);
+            }
+        });
+        
+        // Preload first few portfolio items for instant slider
+        const initialItems = portfolioItemsData.slice(0, 6);
+        initialItems.forEach(item => {
+            this.preloadMedia(item.image, item.type || 'image');
+        });
+    }
+    
+    preloadMedia(src, type = 'image') {
+        if (!this.mediaCache.has(src)) {
+            if (type === 'video') {
+                const video = document.createElement('video');
+                video.preload = 'metadata';
+                video.src = src;
+                video.muted = true;
+                video.playsInline = true;
+                this.mediaCache.set(src, video);
+            } else {
+                const img = new Image();
+                img.src = src;
+                this.mediaCache.set(src, img);
+            }
+        }
+    }
+    
+    initializeVideoObserver() {
+        if (this.videoObserver) return;
+        
+        this.videoObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                const video = entry.target;
+                
+                if (entry.isIntersecting) {
+                    // Play video when in viewport
+                    if (video.paused && video.readyState >= 3) {
+                        video.play().catch(e => {
+                            console.log('Video autoplay prevented:', e);
+                        });
+                        this.playingVideos.add(video);
+                    }
+                } else {
+                    // Pause video when out of viewport
+                    if (!video.paused) {
+                        video.pause();
+                        this.playingVideos.delete(video);
+                    }
+                }
+            });
+        }, {
+            root: null,
+            rootMargin: '100px',
+            threshold: 0.1
+        });
+    }
+    
+    destroy() {
+        if (this.videoObserver) {
+            this.videoObserver.disconnect();
+        }
+        this.playingVideos.forEach(video => {
+            video.pause();
+        });
+        this.playingVideos.clear();
+    }
+}
 
-// DOM Elements
-const portfolioContainer = document.getElementById('portfolio-items');
-const typedTextElement = document.getElementById('typed-text');
-const typewriterStrings = [
-    "Visual Designer",
-    "Motion Graphics Artist",
-    "Brand Identity Specialist",
-    "Creative Problem Solver",
-    "Digital Experience Creator"
-];
+const perfLoader = new PerformanceLoader();
 
-// Initialize
+// =========================================== //
+// INITIALIZATION - OPTIMIZED
+// =========================================== //
+
 document.addEventListener('DOMContentLoaded', () => {
+    // Preload critical media
+    perfLoader.preloadCriticalMedia();
+    
+    // Initialize all components
     initializePortfolio();
     initializeNavigation();
     initializeThemeToggle();
     initializeContactForm();
     initializeTypewriter();
-    initializeAnimations();
     initializeParticles();
+    initializeMajesticAnimations();
+    initialize3DSliderFixed();
+    initializeScrollToTop();
     
-    // Fix any potential horizontal scrolling
-    fixHorizontalScroll();
+    // Initialize video observer for autoplay
+    setTimeout(() => {
+        perfLoader.initializeVideoObserver();
+        observePortfolioVideos();
+    }, 300);
 });
 
-// Fix horizontal scrolling issue
-function fixHorizontalScroll() {
-    document.querySelectorAll('*').forEach(element => {
-        const rect = element.getBoundingClientRect();
-        if (rect.right > window.innerWidth) {
-            element.style.maxWidth = '100%';
+// =========================================== //
+// MAJESTIC ENTRANCE ANIMATIONS
+// =========================================== //
+
+function initializeMajesticAnimations() {
+    // Hero section already has CSS animations
+    
+    // Initialize scroll animations for other sections
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = entry.target;
+                if (!target.classList.contains('jawdropping-animated')) {
+                    target.classList.add('jawdropping-animated');
+                    
+                    // Stagger animations for children
+                    if (target.classList.contains('stagger-children')) {
+                        const children = target.children;
+                        Array.from(children).forEach((child, index) => {
+                            setTimeout(() => {
+                                child.classList.add('jawdropping-animated');
+                            }, index * 80);
+                        });
+                    }
+                    
+                    // Special handling for filter buttons
+                    if (target.classList.contains('portfolio-filters')) {
+                        const buttons = target.querySelectorAll('.filter-btn');
+                        buttons.forEach((btn, index) => {
+                            setTimeout(() => {
+                                btn.classList.add('jawdropping-animated');
+                            }, index * 100);
+                        });
+                    }
+                }
+            }
+        });
+    }, {
+        threshold: 0.1,
+        rootMargin: '50px 0px'
+    });
+    
+    // Observe all animatable elements
+    const selectors = [
+        '.page-header',
+        '.portfolio-filters',
+        '.portfolio-item',
+        '.about-image-container',
+        '.about-text',
+        '.experience-badge',
+        '.social-about',
+        '.skills-section',
+        '.skill-category',
+        '.principle',
+        '.principles-cta',
+        '.contact-info-card',
+        '.contact-form-wrapper',
+        '.work-cta',
+        '.footer-logo',
+        '.footer-links',
+        '.footer-social',
+        '.footer-bottom'
+    ];
+    
+    selectors.forEach(selector => {
+        document.querySelectorAll(selector).forEach(el => {
+            observer.observe(el);
+        });
+    });
+    
+    // Smooth parallax for hero shapes
+    const parallaxScroll = rafThrottle(() => {
+        const scrolled = window.pageYOffset;
+        const shapes = document.querySelectorAll('.floating-shape');
+        shapes.forEach((shape, index) => {
+            const speed = 0.2 + (index * 0.08);
+            const yOffset = scrolled * speed * -0.2;
+            shape.style.transform = `translateY(${yOffset}px) rotate(${scrolled * 0.01}deg)`;
+        });
+    });
+    
+    window.addEventListener('scroll', parallaxScroll, { passive: true });
+}
+
+// =========================================== //
+// PORTFOLIO VIDEO AUTOPLAY - FIXED
+// =========================================== //
+
+function observePortfolioVideos() {
+    const videoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            const video = entry.target;
+            
+            if (entry.isIntersecting) {
+                // Play video when in viewport
+                if (video.paused && video.readyState >= 3) {
+                    video.play().catch(e => {
+                        console.log('Portfolio video autoplay prevented:', e);
+                        // Add play button overlay for manual play
+                        addVideoPlayOverlay(video);
+                    });
+                }
+            } else {
+                // Pause video when out of viewport
+                if (!video.paused) {
+                    video.pause();
+                }
+            }
+        });
+    }, {
+        root: null,
+        rootMargin: '50px',
+        threshold: 0.3
+    });
+    
+    // Observe all portfolio videos
+    document.querySelectorAll('.portfolio-media video').forEach(video => {
+        videoObserver.observe(video);
+    });
+}
+
+function addVideoPlayOverlay(video) {
+    const parent = video.parentElement;
+    if (!parent.querySelector('.video-play-overlay')) {
+        const overlay = document.createElement('div');
+        overlay.className = 'video-play-overlay';
+        overlay.innerHTML = '<i class="fas fa-play"></i>';
+        overlay.style.cssText = `
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 60px;
+            height: 60px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+        `;
+        
+        overlay.addEventListener('click', () => {
+            video.play().then(() => {
+                overlay.style.display = 'none';
+            }).catch(e => {
+                console.log('Manual play failed:', e);
+            });
+        });
+        
+        parent.style.position = 'relative';
+        parent.appendChild(overlay);
+    }
+}
+
+// =========================================== //
+// FIXED 3D CARD SLIDER - CORRECT CATEGORIES
+// =========================================== //
+
+function initialize3DSliderFixed() {
+    const sliderTrack = document.getElementById('sliderTrack');
+    if (!sliderTrack) return;
+    
+    let currentIndex = 0;
+    let isAnimating = false;
+    let autoSlideInterval;
+    let currentCategory = 'all';
+    let sliderItems = [];
+    
+    const categoryDescriptions = {
+        'motion': "Smooth motion graphic design, injecting vitality and storytelling into brands.",
+        'promotional-flyer': "Eye-catching promotional visuals, effectively boosting brand visibility and conversion.",
+        'birthday-flyer': "Custom birthday designs, making every celebration moment unique.",
+        'event-flyer': "Professional event visuals, creating anticipation and ensuring participation.",
+        'club-flyer': "Energetic nightlife designs, creating unforgettable party atmospheres.",
+        'logo': "Strategic brand identity, conveying core values and creating lasting impressions."
+    };
+    
+    // Get correct category tag
+    function getCategoryTag(category) {
+        const tags = {
+            'motion': 'Motion Graphics',
+            'promotional-flyer': 'Promotional',
+            'birthday-flyer': 'Birthday',
+            'event-flyer': 'Event',
+            'club-flyer': 'Nightlife',
+            'logo': 'Branding'
+        };
+        return tags[category] || 'Design';
+    }
+    
+    // Get items for current category
+    function getCurrentCategoryItems() {
+        if (currentCategory === 'all') {
+            return portfolioItemsData;
+        }
+        return portfolioItemsData.filter(item => item.category === currentCategory);
+    }
+    
+    // Create cards for current category
+    function createCards() {
+        sliderItems = getCurrentCategoryItems();
+        if (sliderItems.length === 0) {
+            sliderTrack.innerHTML = '<div class="no-items">No items in this category</div>';
+            return;
+        }
+        
+        sliderTrack.innerHTML = '';
+        
+        // Handle edge cases for small arrays
+        const indices = [];
+        if (sliderItems.length === 1) {
+            indices.push(0, 0, 0);
+        } else if (sliderItems.length === 2) {
+            indices.push(1, 0, 1);
+        } else {
+            indices.push(
+                (currentIndex - 1 + sliderItems.length) % sliderItems.length,
+                currentIndex,
+                (currentIndex + 1) % sliderItems.length
+            );
+        }
+        
+        indices.forEach((itemIndex, positionIndex) => {
+            const item = sliderItems[itemIndex];
+            const card = document.createElement('div');
+            
+            let cardClass = 'slider-card';
+            if (positionIndex === 0) cardClass += ' prev';
+            if (positionIndex === 1) cardClass += ' active';
+            if (positionIndex === 2) cardClass += ' next';
+            
+            card.className = cardClass;
+            card.dataset.index = itemIndex;
+            card.dataset.position = positionIndex;
+            card.dataset.category = item.category;
+            
+            // Preload this media
+            perfLoader.preloadMedia(item.image, item.type || 'image');
+            
+            card.innerHTML = `
+                <div class="card-3d-inner">
+                    <div class="card-3d-face card-front">
+                        <div class="card-media">
+                            ${item.type === 'video' 
+                                ? `<video src="${item.image}" class="card-3d-video" muted playsinline preload="metadata" loop></video>`
+                                : `<img src="${item.image}" alt="${item.title}" class="card-3d-img" loading="lazy">`}
+                        </div>
+                        <div class="card-overlay">
+                            <span class="card-index">${String(itemIndex + 1).padStart(2, '0')}</span>
+                            <h4 class="card-3d-title">${item.title}</h4>
+                            <p class="card-3d-desc">${categoryDescriptions[item.category] || "Professional design work showcasing creativity and attention to detail."}</p>
+                            <span class="card-3d-category">${getCategoryTag(item.category)}</span>
+                        </div>
+                    </div>
+                </div>
+            `;
+            
+            sliderTrack.appendChild(card);
+            
+            // Observe video if present
+            setTimeout(() => {
+                const media = card.querySelector(item.type === 'video' ? '.card-3d-video' : '.card-3d-img');
+                if (media && item.type === 'video') {
+                    // Add to video observer for autoplay
+                    if (positionIndex === 1) { // Only autoplay active card
+                        media.setAttribute('autoplay', '');
+                        media.setAttribute('loop', '');
+                    }
+                }
+            }, 100);
+        });
+        
+        updateIndicatorDots();
+    }
+    
+    function slideNext() {
+        if (isAnimating || sliderItems.length === 0) return;
+        isAnimating = true;
+        
+        currentIndex = (currentIndex + 1) % sliderItems.length;
+        
+        const cards = sliderTrack.querySelectorAll('.slider-card');
+        cards.forEach(card => {
+            const position = parseInt(card.dataset.position);
+            let newPosition = position - 1;
+            if (newPosition < 0) newPosition = 2;
+            
+            card.dataset.position = newPosition;
+            
+            card.classList.remove('prev', 'active', 'next');
+            if (newPosition === 0) card.classList.add('prev');
+            if (newPosition === 1) card.classList.add('active');
+            if (newPosition === 2) card.classList.add('next');
+        });
+        
+        setTimeout(() => {
+            isAnimating = false;
+            refreshCardContent();
+        }, 600);
+    }
+    
+    function slidePrev() {
+        if (isAnimating || sliderItems.length === 0) return;
+        isAnimating = true;
+        
+        currentIndex = (currentIndex - 1 + sliderItems.length) % sliderItems.length;
+        
+        const cards = sliderTrack.querySelectorAll('.slider-card');
+        cards.forEach(card => {
+            const position = parseInt(card.dataset.position);
+            let newPosition = (position + 1) % 3;
+            
+            card.dataset.position = newPosition;
+            
+            card.classList.remove('prev', 'active', 'next');
+            if (newPosition === 0) card.classList.add('prev');
+            if (newPosition === 1) card.classList.add('active');
+            if (newPosition === 2) card.classList.add('next');
+        });
+        
+        setTimeout(() => {
+            isAnimating = false;
+            refreshCardContent();
+        }, 600);
+    }
+    
+    function refreshCardContent() {
+        if (sliderItems.length === 0) return;
+        
+        const cards = sliderTrack.querySelectorAll('.slider-card');
+        
+        cards.forEach(card => {
+            const position = parseInt(card.dataset.position);
+            let itemIndex;
+            
+            if (sliderItems.length === 1) {
+                itemIndex = 0;
+            } else if (sliderItems.length === 2) {
+                if (position === 0) itemIndex = 1;
+                if (position === 1) itemIndex = 0;
+                if (position === 2) itemIndex = 1;
+            } else {
+                if (position === 0) {
+                    itemIndex = (currentIndex - 1 + sliderItems.length) % sliderItems.length;
+                } else if (position === 1) {
+                    itemIndex = currentIndex;
+                } else if (position === 2) {
+                    itemIndex = (currentIndex + 1) % sliderItems.length;
+                }
+            }
+            
+            const item = sliderItems[itemIndex];
+            if (!item) return;
+            
+            card.dataset.index = itemIndex;
+            card.dataset.category = item.category;
+            
+            const indexSpan = card.querySelector('.card-index');
+            const titleEl = card.querySelector('.card-3d-title');
+            const descEl = card.querySelector('.card-3d-desc');
+            const categoryEl = card.querySelector('.card-3d-category');
+            
+            if (indexSpan) indexSpan.textContent = String(itemIndex + 1).padStart(2, '0');
+            if (titleEl) titleEl.textContent = item.title;
+            if (descEl) descEl.textContent = categoryDescriptions[item.category] || "Professional design work showcasing creativity and attention to detail.";
+            if (categoryEl) categoryEl.textContent = getCategoryTag(item.category);
+            
+            // Update media
+            const mediaContainer = card.querySelector('.card-media');
+            if (mediaContainer) {
+                const existingMedia = mediaContainer.querySelector('.card-3d-img, .card-3d-video');
+                if (existingMedia) {
+                    existingMedia.remove();
+                }
+                
+                // Preload new media
+                perfLoader.preloadMedia(item.image, item.type || 'image');
+                
+                if (item.type === 'video') {
+                    const video = document.createElement('video');
+                    video.className = 'card-3d-video';
+                    video.src = item.image;
+                    video.muted = true;
+                    video.playsInline = true;
+                    video.preload = 'metadata';
+                    if (position === 1) { // Autoplay only active card
+                        video.setAttribute('autoplay', '');
+                        video.setAttribute('loop', '');
+                    }
+                    mediaContainer.appendChild(video);
+                } else {
+                    const img = document.createElement('img');
+                    img.className = 'card-3d-img';
+                    img.src = item.image;
+                    img.alt = item.title;
+                    img.loading = 'lazy';
+                    mediaContainer.appendChild(img);
+                }
+            }
+        });
+        
+        updateIndicatorDots();
+    }
+    
+    function updateIndicatorDots() {
+        if (sliderItems.length === 0) return;
+        
+        const dots = document.querySelectorAll('.indicator-dots .dot');
+        const totalItems = Math.min(sliderItems.length, 4);
+        
+        // Update dot count
+        const indicatorDots = document.querySelector('.indicator-dots');
+        if (indicatorDots.children.length !== totalItems) {
+            indicatorDots.innerHTML = '';
+            for (let i = 0; i < totalItems; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'dot';
+                if (i === currentIndex % totalItems) dot.classList.add('active');
+                indicatorDots.appendChild(dot);
+            }
+        } else {
+            // Update active dot
+            dots.forEach((dot, index) => {
+                dot.classList.remove('active');
+                if (index === currentIndex % totalItems) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+    }
+    
+    function startAutoSlide() {
+        clearInterval(autoSlideInterval);
+        autoSlideInterval = setInterval(() => {
+            slideNext();
+        }, 4000);
+    }
+    
+    function bindEvents() {
+        const container = document.querySelector('.slider-3d-container');
+        if (container) {
+            container.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+            container.addEventListener('mouseleave', startAutoSlide);
+            container.addEventListener('touchstart', () => clearInterval(autoSlideInterval), { passive: true });
+            container.addEventListener('touchend', () => {
+                setTimeout(startAutoSlide, 3000);
+            }, { passive: true });
+            
+            // Swipe support for mobile
+            let touchStartX = 0;
+            let touchEndX = 0;
+            
+            container.addEventListener('touchstart', (e) => {
+                touchStartX = e.changedTouches[0].screenX;
+            }, { passive: true });
+            
+            container.addEventListener('touchend', (e) => {
+                touchEndX = e.changedTouches[0].screenX;
+                handleSwipe();
+            }, { passive: true });
+            
+            function handleSwipe() {
+                const swipeThreshold = 50;
+                const diff = touchStartX - touchEndX;
+                
+                if (Math.abs(diff) > swipeThreshold) {
+                    if (diff > 0) {
+                        slideNext();
+                    } else {
+                        slidePrev();
+                    }
+                }
+            }
+        }
+        
+        // Click handler for slider cards
+        document.addEventListener('click', (e) => {
+            const card = e.target.closest('.slider-card.active');
+            if (card) {
+                e.preventDefault();
+                e.stopPropagation();
+                
+                const itemIndex = parseInt(card.dataset.index);
+                const item = sliderItems[itemIndex];
+                if (item) {
+                    openModal(item.image, item.type || 'image', item.title);
+                }
+            }
+        });
+    }
+    
+    createCards();
+    startAutoSlide();
+    bindEvents();
+    
+    // Expose controls for filter buttons - FIXED
+    window.sliderControls = {
+        next: slideNext,
+        prev: slidePrev,
+        setCategory: (category) => {
+            currentCategory = category;
+            currentIndex = 0;
+            createCards();
+            startAutoSlide();
+        }
+    };
+}
+
+// =========================================== //
+// SCROLL TO TOP BUTTON
+// =========================================== //
+
+function initializeScrollToTop() {
+    const scrollButton = document.createElement('button');
+    scrollButton.className = 'scroll-to-top';
+    scrollButton.innerHTML = '<i class="fas fa-arrow-up"></i>';
+    scrollButton.setAttribute('aria-label', 'Scroll to top');
+    document.body.appendChild(scrollButton);
+    
+    // Show/hide button based on scroll position
+    const toggleScrollButton = () => {
+        if (window.pageYOffset > 500) {
+            scrollButton.classList.add('visible');
+        } else {
+            scrollButton.classList.remove('visible');
+        }
+    };
+    
+    // Scroll to top when clicked
+    scrollButton.addEventListener('click', () => {
+        window.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    });
+    
+    // Listen for scroll events
+    window.addEventListener('scroll', debounce(toggleScrollButton, 100));
+    
+    // Initial check
+    toggleScrollButton();
+}
+
+// =========================================== //
+// PORTFOLIO FUNCTIONS - FIXED FILTER BUTTONS
+// =========================================== //
+
+function initializePortfolio() {
+    renderPortfolioItems('all');
+    setupFilterButtons(); // CRITICAL: This was missing
+    setupImageModal();
+}
+
+function createPortfolioItem(item) {
+    const div = document.createElement('div');
+    div.className = 'portfolio-item scroll-animate';
+    div.setAttribute('data-category', item.category);
+    
+    const categoryTag = getCategoryTagFixed(item.category);
+    
+    let mediaElement;
+    if (item.type === 'video') {
+        mediaElement = `
+            <video src="${item.image}" muted playsinline class="scroll-animate-video" preload="metadata" loop>
+                Your browser does not support video.
+            </video>
+        `;
+        perfLoader.preloadMedia(item.image, 'video');
+    } else {
+        mediaElement = `<img src="${item.image}" alt="${item.title}" class="scroll-animate-image" loading="lazy">`;
+        perfLoader.preloadMedia(item.image, 'image');
+    }
+
+    div.innerHTML = `
+        <div class="portfolio-media">
+            ${mediaElement}
+            <div class="portfolio-overlay">
+                <button class="view-project-btn" data-image="${item.image}" data-type="${item.type || 'image'}" data-title="${item.title}">
+                    <i class="fas fa-expand"></i>
+                    View Project
+                </button>
+            </div>
+            <span class="portfolio-category-tag">${categoryTag}</span>
+        </div>
+        <div class="portfolio-item-content">
+            <h3>${item.title}</h3>
+            <p class="portfolio-description">${item.description}</p>
+            <a href="#" class="view-details-btn" data-image="${item.image}" data-type="${item.type || 'image'}" data-title="${item.title}">
+                View Details <i class="fas fa-arrow-right"></i>
+            </a>
+        </div>
+    `;
+    
+    return div;
+}
+
+// FIXED: Correct category tags for all items
+function getCategoryTagFixed(category) {
+    const tags = {
+        'motion': 'Motion Graphics',
+        'promotional-flyer': 'Promotional',
+        'birthday-flyer': 'Birthday',
+        'event-flyer': 'Event',
+        'club-flyer': 'Nightlife',
+        'logo': 'Branding'
+    };
+    return tags[category] || 'Design';
+}
+
+function renderPortfolioItems(filter = 'all') {
+    const portfolioContainer = document.getElementById('portfolio-items');
+    if (!portfolioContainer) return;
+    
+    portfolioContainer.innerHTML = '';
+    
+    const fragment = document.createDocumentFragment();
+    let itemsToShow = portfolioItemsData;
+    
+    if (filter !== 'all') {
+        itemsToShow = portfolioItemsData.filter(item => item.category === filter);
+    }
+    
+    itemsToShow.forEach((item, index) => {
+        const element = createPortfolioItem(item);
+        fragment.appendChild(element);
+        
+        // Preload next few items
+        if (index < 6) {
+            perfLoader.preloadMedia(item.image, item.type || 'image');
         }
     });
     
-    document.body.style.overflowX = 'hidden';
-    document.documentElement.style.overflowX = 'hidden';
+    portfolioContainer.appendChild(fragment);
+    
+    // Re-observe videos for autoplay
+    setTimeout(observePortfolioVideos, 200);
 }
 
-// Typewriter effect
+// =========================================== //
+// FIXED FILTER BUTTONS FUNCTION - WORKING PROPERLY
+// =========================================== //
+
+function setupFilterButtons() {
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const portfolioContainer = document.getElementById('portfolio-items');
+    
+    if (!filterButtons.length || !portfolioContainer) {
+        console.error('Filter buttons or portfolio container not found');
+        return;
+    }
+    
+    filterButtons.forEach(btn => {
+        btn.addEventListener('click', function(e) {
+            e.preventDefault();
+            e.stopPropagation();
+            
+            console.log('Filter button clicked:', this.dataset.filter);
+            
+            // Remove active class from all buttons
+            filterButtons.forEach(b => {
+                b.classList.remove('active');
+                b.disabled = false;
+            });
+            
+            // Add active class to clicked button
+            this.classList.add('active');
+            this.disabled = true;
+            
+            // Get filter value
+            const filter = this.dataset.filter;
+            console.log('Filtering to:', filter);
+            
+            // Update portfolio grid IMMEDIATELY
+            updatePortfolioGrid(filter);
+            
+            // Update 3D slider if it exists
+            if (window.sliderControls && window.sliderControls.setCategory) {
+                console.log('Updating slider category to:', filter);
+                window.sliderControls.setCategory(filter);
+            }
+            
+            // Remove loading state after a short delay
+            setTimeout(() => {
+                this.disabled = false;
+            }, 300);
+            
+            // Optional: Smooth scroll to portfolio section if needed
+            const portfolioSection = document.getElementById('work-section');
+            if (portfolioSection && window.innerWidth < 768) {
+                const rect = portfolioSection.getBoundingClientRect();
+                if (rect.top < 0 || rect.bottom > window.innerHeight) {
+                    setTimeout(() => {
+                        portfolioSection.scrollIntoView({ 
+                            behavior: 'smooth', 
+                            block: 'start' 
+                        });
+                    }, 100);
+                }
+            }
+        });
+    });
+}
+
+// =========================================== //
+// UPDATED PORTFOLIO GRID FUNCTION
+// =========================================== //
+
+function updatePortfolioGrid(filter = 'all') {
+    const portfolioContainer = document.getElementById('portfolio-items');
+    if (!portfolioContainer) return;
+    
+    console.log('Updating portfolio grid with filter:', filter);
+    
+    // Clear current items
+    portfolioContainer.innerHTML = '';
+    
+    // Get filtered items
+    let itemsToShow = portfolioItemsData;
+    if (filter !== 'all') {
+        itemsToShow = portfolioItemsData.filter(item => item.category === filter);
+    }
+    
+    console.log('Items to show:', itemsToShow.length);
+    
+    // Create and append new items
+    const fragment = document.createDocumentFragment();
+    
+    itemsToShow.forEach((item, index) => {
+        const element = createPortfolioItem(item);
+        element.style.animationDelay = `${index * 0.05}s`;
+        fragment.appendChild(element);
+        
+        // Preload next few items
+        if (index < 3) {
+            perfLoader.preloadMedia(item.image, item.type || 'image');
+        }
+    });
+    
+    portfolioContainer.appendChild(fragment);
+    
+    // Re-initialize animations for new items
+    setTimeout(() => {
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const target = entry.target;
+                    if (!target.classList.contains('jawdropping-animated')) {
+                        target.classList.add('jawdropping-animated');
+                    }
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        document.querySelectorAll('.portfolio-item').forEach(item => {
+            observer.observe(item);
+        });
+        
+        // Re-observe videos for autoplay
+        observePortfolioVideos();
+    }, 100);
+}
+
+// =========================================== //
+// UPDATED RENDER PORTFOLIO FUNCTION
+// =========================================== //
+
+function renderPortfolioItems(filter = 'all') {
+    updatePortfolioGrid(filter);
+    
+    // Also ensure the correct filter button is active
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.classList.remove('active');
+        if (btn.dataset.filter === filter) {
+            btn.classList.add('active');
+        }
+    });
+}
+// =========================================== //
+// NAVIGATION
+// =========================================== //
+
+function initializeNavigation() {
+    const hamburger = document.querySelector('.hamburger');
+    const nav = document.querySelector('.main-nav');
+    const navLinks = document.querySelectorAll('.nav-link');
+    
+    if (!hamburger || !nav) return;
+    
+    hamburger.addEventListener('click', () => {
+        const isExpanded = hamburger.getAttribute('aria-expanded') === 'true';
+        hamburger.setAttribute('aria-expanded', !isExpanded);
+        nav.classList.toggle('active');
+        hamburger.classList.toggle('toggle');
+        document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
+    });
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const targetId = link.getAttribute('href');
+            const targetSection = document.querySelector(targetId);
+            
+            if (targetSection) {
+                if (nav.classList.contains('active')) {
+                    nav.classList.remove('active');
+                    hamburger.classList.remove('toggle');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                }
+                
+                navLinks.forEach(l => l.classList.remove('active'));
+                link.classList.add('active');
+                
+                window.scrollTo({
+                    top: targetSection.offsetTop - 70,
+                    behavior: 'smooth'
+                });
+            }
+        });
+    });
+    
+    window.addEventListener('scroll', debounce(() => {
+        const scrollPosition = window.scrollY + 100;
+        
+        document.querySelectorAll('section[id]').forEach(section => {
+            const sectionTop = section.offsetTop;
+            const sectionHeight = section.clientHeight;
+            const sectionId = section.getAttribute('id');
+            
+            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${sectionId}`) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        });
+    }, 100));
+}
+
+// =========================================== //
+// THEME TOGGLE
+// =========================================== //
+
+function initializeThemeToggle() {
+    const toggleButton = document.getElementById('mode-toggle');
+    if (!toggleButton) return;
+    
+    const body = document.body;
+    const icon = toggleButton.querySelector('i');
+    
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+    const savedTheme = localStorage.getItem('theme');
+    
+    if (savedTheme === 'light' || (!savedTheme && !prefersDark)) {
+        body.classList.add('light-mode');
+        icon.className = 'fas fa-sun';
+    } else {
+        body.classList.remove('light-mode');
+        icon.className = 'fas fa-moon';
+    }
+    
+    toggleButton.addEventListener('click', () => {
+        body.classList.toggle('light-mode');
+        
+        if (body.classList.contains('light-mode')) {
+            localStorage.setItem('theme', 'light');
+            icon.className = 'fas fa-sun';
+            showNotification('Light Mode', 'Switched to light theme', 'sun');
+        } else {
+            localStorage.setItem('theme', 'dark');
+            icon.className = 'fas fa-moon';
+            showNotification('Dark Mode', 'Switched to dark theme', 'moon');
+        }
+    });
+}
+
+// =========================================== //
+// TYPEWRITER EFFECT
+// =========================================== //
+
 function initializeTypewriter() {
+    const typedTextElement = document.getElementById('typed-text');
+    if (!typedTextElement) return;
+    
+    const typewriterStrings = [
+        "Visual Designer",
+        "Motion Graphics Artist",
+        "Brand Identity Specialist",
+        "Creative Problem Solver",
+        "Digital Experience Creator"
+    ];
+    
     let stringIndex = 0;
     let charIndex = 0;
     let isDeleting = false;
@@ -308,347 +1116,220 @@ function initializeTypewriter() {
     setTimeout(typeWriter, 1000);
 }
 
-// Portfolio Functions
-function initializePortfolio() {
-    renderPortfolioItems('all');
-    setupFilterButtons();
-    setupImageModal();
-}
+// =========================================== //
+// CONTACT FORM - IMPROVED ERROR HANDLING
+// =========================================== //
 
-function createPortfolioItem(item) {
-    const div = document.createElement('div');
-    div.className = 'portfolio-item';
-    div.setAttribute('data-category', item.category);
-    
-    const categoryTag = getCategoryTag(item.category);
-    
-    let mediaElement;
-    if (item.type === 'video') {
-        mediaElement = `
-            <video autoplay loop muted playsinline>
-                <source src="${item.image}" type="video/mp4">
-                Your browser does not support video.
-            </video>
-        `;
-    } else {
-        mediaElement = `<img src="${item.image}" alt="${item.title}" loading="lazy">`;
-    }
-
-    div.innerHTML = `
-        <div class="portfolio-media">
-            ${mediaElement}
-            <div class="portfolio-overlay">
-                <button class="view-project-btn" data-image="${item.image}" data-type="${item.type || 'image'}">
-                    <i class="fas fa-expand"></i>
-                    View Project
-                </button>
-            </div>
-            <span class="portfolio-category-tag">${categoryTag}</span>
-        </div>
-        <div class="portfolio-item-content">
-            <h3>${item.title}</h3>
-            <p class="portfolio-description">${item.description}</p>
-            <a href="#" class="view-details-btn" data-image="${item.image}" data-type="${item.type || 'image'}">
-                View Details <i class="fas fa-arrow-right"></i>
-            </a>
-        </div>
-    `;
-    
-    return div;
-}
-
-function getCategoryTag(category) {
-    const tags = {
-        'motion': 'Motion Graphics',
-        'promotional-flyer': 'Promotional',
-        'birthday-flyer': 'Event',
-        'event-flyer': 'Event',
-        'club-flyer': 'Nightlife',
-        'logo': 'Branding'
-    };
-    return tags[category] || 'Design';
-}
-
-function renderPortfolioItems(filter = 'all') {
-    portfolioContainer.innerHTML = '';
-    
-    let itemsToShow = portfolioItemsData;
-    if (filter !== 'all') {
-        itemsToShow = portfolioItemsData.filter(item => item.category === filter);
-    }
-    
-    portfolioContainer.classList.add('loading');
-    
-    setTimeout(() => {
-        itemsToShow.forEach((item, index) => {
-            const element = createPortfolioItem(item);
-            portfolioContainer.appendChild(element);
-            
-            setTimeout(() => {
-                element.classList.add('visible');
-            }, index * 100);
-        });
-        
-        portfolioContainer.classList.remove('loading');
-    }, 300);
-}
-
-function setupFilterButtons() {
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.addEventListener('click', function() {
-            document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-            this.classList.add('active');
-            
-            const filter = this.dataset.filter;
-            renderPortfolioItems(filter);
-            
-            const portfolioSection = document.getElementById('work-section');
-            const rect = portfolioSection.getBoundingClientRect();
-            if (rect.top < 0 || rect.bottom > window.innerHeight) {
-                portfolioSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
-            }
-        });
-    });
-}
-
-// Navigation
-function initializeNavigation() {
-    const hamburger = document.querySelector('.hamburger');
-    const nav = document.querySelector('.main-nav');
-    const navLinks = document.querySelectorAll('.nav-link');
-    
-    hamburger.addEventListener('click', () => {
-        nav.classList.toggle('active');
-        hamburger.classList.toggle('toggle');
-        document.body.style.overflow = nav.classList.contains('active') ? 'hidden' : '';
-    });
-    
-    navLinks.forEach(link => {
-        link.addEventListener('click', (e) => {
-            e.preventDefault();
-            const targetId = link.getAttribute('href');
-            const targetSection = document.querySelector(targetId);
-            
-            if (targetSection) {
-                if (nav.classList.contains('active')) {
-                    nav.classList.remove('active');
-                    hamburger.classList.remove('toggle');
-                    document.body.style.overflow = '';
-                }
-                
-                navLinks.forEach(l => l.classList.remove('active'));
-                link.classList.add('active');
-                
-                window.scrollTo({
-                    top: targetSection.offsetTop - 80,
-                    behavior: 'smooth'
-                });
-            }
-        });
-    });
-    
-    window.addEventListener('scroll', () => {
-        const scrollPosition = window.scrollY + 100;
-        
-        document.querySelectorAll('section').forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            const sectionId = section.getAttribute('id');
-            
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${sectionId}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
-        });
-    });
-}
-
-// Theme Toggle
-function initializeThemeToggle() {
-    const toggleButton = document.getElementById('mode-toggle');
-    const body = document.body;
-    const icon = toggleButton.querySelector('i');
-    
-    const savedTheme = localStorage.getItem('theme') || 'dark';
-    if (savedTheme === 'light') {
-        body.classList.add('light-mode');
-        icon.className = 'fas fa-sun';
-    }
-    
-    toggleButton.addEventListener('click', () => {
-        body.classList.toggle('light-mode');
-        
-        if (body.classList.contains('light-mode')) {
-            localStorage.setItem('theme', 'light');
-            icon.className = 'fas fa-sun';
-        } else {
-            localStorage.setItem('theme', 'dark');
-            icon.className = 'fas fa-moon';
-        }
-    });
-}
-
-// FIXED CONTACT FORM WITH WORKING POPUP
 function initializeContactForm() {
     const contactForm = document.getElementById('contactForm');
     const successMessage = document.getElementById('successMessage');
     
-    if (!contactForm) {
-        console.error('Contact form not found!');
-        return;
-    }
+    if (!contactForm) return;
     
-    console.log('Contact form found, initializing...');
-    
-    // Hide success message initially
     if (successMessage) {
         successMessage.style.display = 'none';
     }
     
     contactForm.addEventListener('submit', async function(e) {
         e.preventDefault();
-        console.log('Form submission started');
         
-        // Get form data
         const formData = new FormData(this);
-        const formObject = {};
-        for (let [key, value] of formData.entries()) {
-            formObject[key] = value;
-        }
-        console.log('Form data:', formObject);
-        
-        // Show loading state
         const submitBtn = this.querySelector('button[type="submit"]');
         const originalText = submitBtn.innerHTML;
+        
+        // Validation
+        const name = this.querySelector('#name').value.trim();
+        const email = this.querySelector('#email').value.trim();
+        const projectType = this.querySelector('#project-type').value;
+        const message = this.querySelector('#message').value.trim();
+        
+        if (!name || !email || !projectType || !message) {
+            showNotification('Validation Error', 'Please fill all required fields', 'exclamation-circle');
+            return;
+        }
+        
+        if (!isValidEmail(email)) {
+            showNotification('Invalid Email', 'Please enter a valid email address', 'exclamation-circle');
+            return;
+        }
+        
         submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Sending...';
         submitBtn.disabled = true;
         
         try {
-            // Send to Formspree
-            console.log('Sending to Formspree:', this.action);
             const response = await fetch(this.action, {
                 method: 'POST',
                 body: formData,
-                headers: {
-                    'Accept': 'application/json'
-                }
+                headers: { 'Accept': 'application/json' }
             });
             
-            console.log('Formspree response status:', response.status);
-            
             if (response.ok) {
-                console.log('Form submission successful');
-                
-                // Hide form, show success message
                 this.style.display = 'none';
                 if (successMessage) {
                     successMessage.style.display = 'block';
-                    successMessage.style.animation = 'fadeIn 0.5s ease';
+                    successMessage.classList.add('jawdropping-animated');
                 }
                 
-                // Show popup notification
                 showNotification('Message Sent Successfully!', 'I will get back to you within 24 hours.', 'check-circle');
-                
-                // Reset form
                 this.reset();
-                
-                console.log('Success message shown');
-                
             } else {
-                console.error('Form submission failed:', response.status);
                 showNotification('Submission Error', 'Failed to send message. Please try again or contact me directly.', 'exclamation-circle');
             }
-            
         } catch (error) {
-            console.error('Form submission error:', error);
             showNotification('Network Error', 'Please check your connection and try again.', 'exclamation-circle');
-            
         } finally {
-            // Reset button
             submitBtn.innerHTML = originalText;
             submitBtn.disabled = false;
         }
     });
+    
+    // Email validation function
+    function isValidEmail(email) {
+        const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        return re.test(email);
+    }
 }
 
-// Image Modal
+// =========================================== //
+// IMAGE MODAL
+// =========================================== //
+
+let imageModal = null;
+let currentMediaElement = null;
+let currentImageSrc = '';
+let currentTitle = '';
+
 function setupImageModal() {
-    const modal = document.createElement('div');
-    modal.className = 'image-modal';
-    modal.innerHTML = `
-        <div class="modal-content">
-            <button class="close-modal">&times;</button>
-            <div class="modal-body"></div>
-        </div>
-    `;
-    document.body.appendChild(modal);
-    
-    const closeBtn = modal.querySelector('.close-modal');
-    const modalBody = modal.querySelector('.modal-body');
-    
-    closeBtn.addEventListener('click', () => {
-        modal.classList.remove('active');
-        document.body.style.overflow = '';
+    if (!document.querySelector('.image-modal')) {
+        const modal = document.createElement('div');
+        modal.className = 'image-modal';
+        modal.innerHTML = `
+            <div class="modal-content">
+                <button class="close-modal" aria-label="Close modal">&times;</button>
+                <div class="modal-body"></div>
+                <div class="modal-controls">
+                    <button class="modal-btn download-btn">
+                        <i class="fas fa-download"></i>
+                        Download
+                    </button>
+                    <button class="modal-btn secondary fullscreen-btn">
+                        <i class="fas fa-expand"></i>
+                        Fullscreen
+                    </button>
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
         
-        const video = modalBody.querySelector('video');
-        if (video) {
-            video.pause();
-        }
-    });
+        const closeBtn = modal.querySelector('.close-modal');
+        const modalBody = modal.querySelector('.modal-body');
+        const downloadBtn = modal.querySelector('.download-btn');
+        const fullscreenBtn = modal.querySelector('.fullscreen-btn');
+        
+        closeBtn.addEventListener('click', () => {
+            closeModal();
+        });
+        
+        modal.addEventListener('click', (e) => {
+            if (e.target === modal) {
+                closeModal();
+            }
+        });
+        
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('active')) {
+                closeModal();
+            }
+        });
+        
+        downloadBtn.addEventListener('click', () => {
+            if (currentImageSrc) {
+                const link = document.createElement('a');
+                link.href = currentImageSrc;
+                link.download = currentTitle ? 
+                    `${currentTitle.replace(/\s+/g, '_')}.${currentImageSrc.split('.').pop()}` : 
+                    `download.${currentImageSrc.split('.').pop()}`;
+                document.body.appendChild(link);
+                link.click();
+                document.body.removeChild(link);
+                
+                showNotification('Download Started', 'Your file is being downloaded.', 'download');
+            }
+        });
+        
+        fullscreenBtn.addEventListener('click', () => {
+            if (currentMediaElement) {
+                if (currentMediaElement.requestFullscreen) {
+                    currentMediaElement.requestFullscreen();
+                } else if (currentMediaElement.webkitRequestFullscreen) {
+                    currentMediaElement.webkitRequestFullscreen();
+                } else if (currentMediaElement.msRequestFullscreen) {
+                    currentMediaElement.msRequestFullscreen();
+                }
+            }
+        });
+    }
     
-    modal.addEventListener('click', (e) => {
-        if (e.target === modal) {
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    });
-    
-    document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape' && modal.classList.contains('active')) {
-            modal.classList.remove('active');
-            document.body.style.overflow = '';
-        }
-    });
+    imageModal = document.querySelector('.image-modal');
     
     document.addEventListener('click', (e) => {
         const viewBtn = e.target.closest('.view-project-btn, .view-details-btn');
         if (viewBtn) {
             e.preventDefault();
-            const imageSrc = viewBtn.dataset.image;
-            const type = viewBtn.dataset.type;
-            
-            modalBody.innerHTML = '';
-            
-            if (type === 'video') {
-                modalBody.innerHTML = `
-                    <video controls autoplay style="width:100%; height:auto;">
-                        <source src="${imageSrc}" type="video/mp4">
-                        Your browser does not support video.
-                    </video>
-                `;
-            } else {
-                modalBody.innerHTML = `<img src="${imageSrc}" alt="Project preview" style="width:100%; height:auto;">`;
-            }
-            
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
+            e.stopPropagation();
+            openModal(viewBtn.dataset.image, viewBtn.dataset.type, viewBtn.dataset.title);
         }
     });
 }
 
-// FIXED NOTIFICATION FUNCTION - WORKS PROPERLY NOW
-function showNotification(title, message, icon) {
-    console.log('Showing notification:', title, message);
+function openModal(imageSrc, type, title = '') {
+    if (!imageModal) setupImageModal();
     
-    // Create notification element
+    currentImageSrc = imageSrc;
+    currentTitle = title;
+    const modalBody = imageModal.querySelector('.modal-body');
+    modalBody.innerHTML = '';
+    
+    perfLoader.preloadMedia(imageSrc, type === 'video' ? 'video' : 'image');
+    
+    if (type === 'video') {
+        modalBody.innerHTML = `
+            <video controls autoplay style="width:100%; height:auto;">
+                <source src="${imageSrc}" type="video/mp4">
+                Your browser does not support video.
+            </video>
+        `;
+    } else {
+        modalBody.innerHTML = `<img src="${imageSrc}" alt="${title}" style="width:100%; height:auto;">`;
+    }
+    
+    currentMediaElement = modalBody.querySelector('video, img');
+    
+    imageModal.classList.add('active');
+    document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+    if (imageModal) {
+        imageModal.classList.remove('active');
+        document.body.style.overflow = '';
+        if (currentMediaElement && currentMediaElement.tagName === 'VIDEO') {
+            currentMediaElement.pause();
+        }
+        currentMediaElement = null;
+    }
+}
+
+// =========================================== //
+// NOTIFICATION - IMPROVED
+// =========================================== //
+
+function showNotification(title, message, icon) {
     const notification = document.createElement('div');
     notification.className = 'notification-popup';
+    notification.setAttribute('role', 'alert');
+    notification.setAttribute('aria-live', 'assertive');
     notification.innerHTML = `
-        <button class="close-notification">&times;</button>
         <div class="notification-content">
             <div class="notification-icon">
                 <i class="fas fa-${icon}"></i>
@@ -657,97 +1338,60 @@ function showNotification(title, message, icon) {
                 <h4>${title}</h4>
                 <p>${message}</p>
             </div>
+            <button class="close-notification" aria-label="Close notification">&times;</button>
         </div>
     `;
     
     document.body.appendChild(notification);
     
-    // Add show class after a tiny delay for animation
     setTimeout(() => {
         notification.classList.add('show');
     }, 10);
     
-    // Close button functionality
     const closeBtn = notification.querySelector('.close-notification');
     closeBtn.addEventListener('click', () => {
         notification.classList.remove('show');
         setTimeout(() => {
-            if (notification.parentNode) {
-                notification.remove();
-            }
+            if (notification.parentNode) notification.remove();
         }, 300);
     });
     
-    // Auto remove after 5 seconds
     setTimeout(() => {
         if (notification.parentNode) {
             notification.classList.remove('show');
             setTimeout(() => {
-                if (notification.parentNode) {
-                    notification.remove();
-                }
+                if (notification.parentNode) notification.remove();
             }, 300);
         }
     }, 5000);
 }
 
-// Animations
-function initializeAnimations() {
-    const observerOptions = {
-        threshold: 0.1,
-        rootMargin: '0px 0px -100px 0px'
-    };
-    
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('visible');
-            }
-        });
-    }, observerOptions);
-    
-    document.querySelectorAll('.portfolio-item').forEach(item => {
-        observer.observe(item);
-    });
-    
-    document.querySelectorAll('.skill-category').forEach(skill => {
-        observer.observe(skill);
-    });
-    
-    document.querySelectorAll('.principle').forEach(principle => {
-        observer.observe(principle);
-    });
-}
+// =========================================== //
+// PARTICLES - OPTIMIZED
+// =========================================== //
 
-// Particle Background
 function initializeParticles() {
     const canvas = document.getElementById('particle-canvas');
     if (!canvas) return;
     
     const ctx = canvas.getContext('2d');
     let particles = [];
-    let animationId;
-    
-    function resizeCanvas() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-        initParticles();
-    }
+    let animationId = null;
     
     class Particle {
         constructor() {
             this.x = Math.random() * canvas.width;
             this.y = Math.random() * canvas.height;
-            this.size = Math.random() * 2 + 1;
-            this.speedX = (Math.random() - 0.5) * 0.5;
-            this.speedY = (Math.random() - 0.5) * 0.5;
-            this.color = Math.random() > 0.5 ? getComputedStyle(document.documentElement).getPropertyValue('--primary') : getComputedStyle(document.documentElement).getPropertyValue('--secondary');
-            this.alpha = Math.random() * 0.3 + 0.1;
+            this.size = Math.random() * 1.5 + 0.5;
+            this.speedX = (Math.random() - 0.5) * 0.3;
+            this.speedY = (Math.random() - 0.5) * 0.3;
+            this.alpha = Math.random() * 0.2 + 0.1;
+            this.waveOffset = Math.random() * Math.PI * 2;
         }
         
-        update() {
-            this.x += this.speedX;
-            this.y += this.speedY;
+        update(time) {
+            this.x += this.speedX + Math.sin(time * 0.001 + this.waveOffset) * 0.1;
+            this.y += this.speedY + Math.cos(time * 0.001 + this.waveOffset) * 0.1;
             
             if (this.x > canvas.width) this.x = 0;
             if (this.x < 0) this.x = canvas.width;
@@ -758,7 +1402,7 @@ function initializeParticles() {
         draw() {
             ctx.save();
             ctx.globalAlpha = this.alpha;
-            ctx.fillStyle = this.color;
+            ctx.fillStyle = 'var(--primary)';
             ctx.beginPath();
             ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
             ctx.fill();
@@ -766,411 +1410,78 @@ function initializeParticles() {
         }
     }
     
+    function resizeCanvas() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        initParticles();
+    }
+    
     function initParticles() {
         particles = [];
-        const particleCount = Math.min(100, Math.floor((canvas.width * canvas.height) / 15000));
+        const particleCount = Math.min(60, Math.floor((canvas.width * canvas.height) / 25000));
         
         for (let i = 0; i < particleCount; i++) {
             particles.push(new Particle());
         }
     }
     
-    function animateParticles() {
+    function animateParticles(time) {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
         
         particles.forEach(particle => {
-            particle.update();
+            particle.update(time);
             particle.draw();
-            
-            particles.forEach(otherParticle => {
-                const dx = particle.x - otherParticle.x;
-                const dy = particle.y - otherParticle.y;
-                const distance = Math.sqrt(dx * dx + dy * dy);
-                
-                if (distance < 100) {
-                    ctx.beginPath();
-                    ctx.strokeStyle = particle.color;
-                    ctx.globalAlpha = 0.1 * (1 - distance / 100);
-                    ctx.lineWidth = 0.5;
-                    ctx.moveTo(particle.x, particle.y);
-                    ctx.lineTo(otherParticle.x, otherParticle.y);
-                    ctx.stroke();
-                }
-            });
         });
         
         animationId = requestAnimationFrame(animateParticles);
     }
     
     resizeCanvas();
-    animateParticles();
+    animateParticles(0);
     
+    let resizeTimeout;
     window.addEventListener('resize', () => {
-        resizeCanvas();
+        clearTimeout(resizeTimeout);
+        resizeTimeout = setTimeout(resizeCanvas, 200);
     });
 }
 
-// Window resize handler
-window.addEventListener('resize', () => {
-    fixHorizontalScroll();
-});
+// =========================================== //
+// CLEANUP
+// =========================================== //
 
-// Performance optimization
-let scrollTimeout;
-window.addEventListener('scroll', () => {
-    clearTimeout(scrollTimeout);
-    scrollTimeout = setTimeout(() => {
-        const navLinks = document.querySelectorAll('.nav-link');
-        const scrollPosition = window.scrollY + 100;
-        
-        document.querySelectorAll('section').forEach(section => {
-            const sectionTop = section.offsetTop;
-            const sectionHeight = section.clientHeight;
-            const sectionId = section.getAttribute('id');
-            
-            if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-                navLinks.forEach(link => {
-                    link.classList.remove('active');
-                    if (link.getAttribute('href') === `#${sectionId}`) {
-                        link.classList.add('active');
-                    }
-                });
-            }
-        });
-    }, 100);
-});
-
-// Logo animation enhancement
-function initializeLogoAnimations() {
-    const logo = document.querySelector('.logo-main');
-    if (!logo) return;
-    
-    logo.classList.add('loaded');
-    
-    window.addEventListener('scroll', () => {
-        const scrollY = window.scrollY;
-        const header = document.querySelector('.main-header');
-        
-        if (scrollY > 100) {
-            logo.style.height = '38px';
-            header.style.padding = '0.8rem 0';
-        } else {
-            logo.style.height = '46px';
-            header.style.padding = '1rem 0';
-        }
-    });
-    
-    logo.addEventListener('click', (e) => {
-        e.preventDefault();
-        logo.style.transform = 'scale(0.95)';
-        setTimeout(() => {
-            logo.style.transform = '';
-            window.location.href = '#home-section';
-        }, 150);
-    });
-    
-    setTimeout(() => {
-        const style = document.createElement('style');
-        style.textContent = `
-            @keyframes float {
-                0%, 100% {
-                    transform: translateY(0) scale(1);
-                }
-                50% {
-                    transform: translateY(-5px) scale(1.02);
-                }
-            }
-        `;
-        document.head.appendChild(style);
-        
-        logo.style.animation = 'logoEntrance 0.8s ease-out, float 6s ease-in-out infinite 1s';
-    }, 500);
-}
-
-// Initialize logo animations
-document.addEventListener('DOMContentLoaded', initializeLogoAnimations);
-// Fix: Stop logo floating animation
-document.addEventListener('DOMContentLoaded', function() {
-    const logo = document.querySelector('.logo-main');
-    if (logo) {
-        // Remove any float animation
-        logo.style.animation = 'logoEntrance 0.8s ease-out forwards';
-        
-        // Prevent JavaScript from adding float animation
-        const observer = new MutationObserver(function(mutations) {
-            mutations.forEach(function(mutation) {
-                if (mutation.type === 'attributes' && mutation.attributeName === 'style') {
-                    if (logo.style.animation.includes('float')) {
-                        logo.style.animation = 'logoEntrance 0.8s ease-out forwards';
-                    }
-                }
-            });
-        });
-        
-        observer.observe(logo, { attributes: true });
+window.addEventListener('beforeunload', () => {
+    perfLoader.destroy();
+    if (imageModal && imageModal.classList.contains('active')) {
+        closeModal();
     }
 });
 
-// 3D Card Slider - Text on Images, No Typing Animation
-function initialize3DSlider() {
-    console.log('Initializing 3D card slider...');
-    
-    const sliderTrack = document.getElementById('sliderTrack');
-    const indicatorDots = document.querySelector('.indicator-dots');
-    
-    let currentIndex = 0;
-    let isAnimating = false;
-    let autoSlideInterval;
-    
-    // Total number of items
-    const totalItems = portfolioItemsData.length;
-    
-    // Card description texts
-    const cardDescriptions = {
-        'motion': "Smooth motion graphic design, injecting vitality and storytelling into brands.",
-        'promotional-flyer': "Eye-catching promotional visuals, effectively boosting brand visibility and conversion.",
-        'birthday-flyer': "Custom birthday designs, making every celebration moment unique.",
-        'event-flyer': "Professional event visuals, creating anticipation and ensuring participation.",
-        'club-flyer': "Energetic nightlife designs, creating unforgettable party atmospheres.",
-        'logo': "Strategic brand identity, conveying core values and creating lasting impressions."
-    };
-    
-    // Initialize
-    function initSlider() {
-        // Clear and generate cards
-        sliderTrack.innerHTML = '';
-        createCards();
-        
-        // Start auto rotation
-        startAutoSlide();
-        
-        // Bind events
-        bindEvents();
-        
-        console.log(`3D slider loaded, total ${totalItems} items`);
-    }
-    
-    // Create card elements with text overlay
-    function createCards() {
-        // Only create three currently displayed cards: previous, current, next
-        const indices = [
-            (currentIndex - 1 + totalItems) % totalItems, // Previous
-            currentIndex, // Current
-            (currentIndex + 1) % totalItems // Next
-        ];
-        
-        indices.forEach((itemIndex, positionIndex) => {
-            const item = portfolioItemsData[itemIndex];
-            const card = document.createElement('div');
-            
-            // Set card class
-            let cardClass = 'slider-card';
-            if (positionIndex === 0) cardClass += ' prev';
-            if (positionIndex === 1) cardClass += ' active';
-            if (positionIndex === 2) cardClass += ' next';
-            
-            card.className = cardClass;
-            card.dataset.index = itemIndex;
-            card.dataset.position = positionIndex;
-            
-            // Card content WITH TEXT OVERLAY
-            card.innerHTML = `
-                <div class="card-3d-inner">
-                    <div class="card-3d-face card-front">
-                        <div class="card-media">
-                            ${item.type === 'video' 
-                                ? '<video autoplay loop muted playsinline class="card-3d-video"></video>'
-                                : '<img src="" alt="" class="card-3d-img">'}
-                        </div>
-                        <div class="card-overlay">
-                            <span class="card-index">${String(itemIndex + 1).padStart(2, '0')}</span>
-                            <h4 class="card-3d-title">${item.title}</h4>
-                            <p class="card-3d-desc">${cardDescriptions[item.category] || "Professional design work showcasing creativity and attention to detail."}</p>
-                            <span class="card-3d-category">${getCategoryTag(item.category)}</span>
-                        </div>
-                    </div>
-                    <div class="card-3d-face card-back"></div>
-                </div>
-            `;
-            
-            sliderTrack.appendChild(card);
-            
-            // Set media source
-            setTimeout(() => {
-                const media = card.querySelector(item.type === 'video' ? '.card-3d-video' : '.card-3d-img');
-                if (media) {
-                    media.src = item.image;
-                    if (item.type === 'video') media.load();
-                }
-            }, 100);
-        });
-    }
-    
-    // Slide to next (auto only)
-    function slideNext() {
-        if (isAnimating) return;
-        isAnimating = true;
-        
-        // Update index
-        currentIndex = (currentIndex + 1) % totalItems;
-        
-        // Add transition animation
-        const cards = sliderTrack.querySelectorAll('.slider-card');
-        cards.forEach(card => {
-            card.style.transition = 'all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94)';
-        });
-        
-        // Reposition cards
-        cards.forEach(card => {
-            const position = parseInt(card.dataset.position);
-            let newPosition = position - 1;
-            if (newPosition < 0) newPosition = 2;
-            
-            card.dataset.position = newPosition;
-            
-            // Update classes
-            card.classList.remove('prev', 'active', 'next');
-            if (newPosition === 0) card.classList.add('prev');
-            if (newPosition === 1) card.classList.add('active');
-            if (newPosition === 2) card.classList.add('next');
-        });
-        
-        // Update indicator dots
-        updateIndicatorDots();
-        
-        // After animation completes
-        setTimeout(() => {
-            isAnimating = false;
-            
-            // Refresh cards with new content
-            refreshCardContent();
-        }, 800);
-    }
-    
-    // Update indicator dots
-    function updateIndicatorDots() {
-        const dots = indicatorDots.querySelectorAll('.dot');
-        const dotCount = dots.length;
-        const activeDot = currentIndex % dotCount;
-        
-        dots.forEach((dot, index) => {
-            dot.classList.remove('active');
-            if (index === activeDot) {
-                dot.classList.add('active');
-            }
-        });
-    }
-    
-    // Refresh card content after slide animation
-    function refreshCardContent() {
-        const cards = sliderTrack.querySelectorAll('.slider-card');
-        
-        cards.forEach(card => {
-            const position = parseInt(card.dataset.position);
-            let itemIndex;
-            
-            // Calculate which project should be in this position
-            if (position === 0) { // Previous position
-                itemIndex = (currentIndex - 1 + totalItems) % totalItems;
-            } else if (position === 1) { // Current position
-                itemIndex = currentIndex;
-            } else if (position === 2) { // Next position
-                itemIndex = (currentIndex + 1) % totalItems;
-            }
-            
-            const item = portfolioItemsData[itemIndex];
-            
-            // Update card index
-            const indexSpan = card.querySelector('.card-index');
-            if (indexSpan) {
-                indexSpan.textContent = String(itemIndex + 1).padStart(2, '0');
-            }
-            
-            // Update the title
-            const titleEl = card.querySelector('.card-3d-title');
-            if (titleEl) {
-                titleEl.textContent = item.title;
-            }
-            
-            // Update the description
-            const descEl = card.querySelector('.card-3d-desc');
-            if (descEl) {
-                descEl.textContent = cardDescriptions[item.category] || "Professional design work showcasing creativity and attention to detail.";
-            }
-            
-            // Update the category tag
-            const categoryEl = card.querySelector('.card-3d-category');
-            if (categoryEl) {
-                categoryEl.textContent = getCategoryTag(item.category);
-            }
-            
-            // Update media
-            const mediaContainer = card.querySelector('.card-media');
-            if (mediaContainer) {
-                // Remove existing media
-                const existingMedia = mediaContainer.querySelector('.card-3d-img, .card-3d-video');
-                if (existingMedia) existingMedia.remove();
-                
-                // Add new media
-                if (item.type === 'video') {
-                    const video = document.createElement('video');
-                    video.className = 'card-3d-video';
-                    video.autoplay = true;
-                    video.loop = true;
-                    video.muted = true;
-                    video.playsInline = true;
-                    video.src = item.image;
-                    mediaContainer.appendChild(video);
-                    video.load();
-                } else {
-                    const img = document.createElement('img');
-                    img.className = 'card-3d-img';
-                    img.src = item.image;
-                    img.alt = item.title;
-                    mediaContainer.appendChild(img);
-                }
-            }
-            
-            // Update dataset index
-            card.dataset.index = itemIndex;
-        });
-    }
-    
-    // Start auto rotation
-    function startAutoSlide() {
-        clearInterval(autoSlideInterval);
-        
-        // Set auto rotation interval (5 seconds)
-        autoSlideInterval = setInterval(() => {
-            slideNext();
-        }, 5000);
-        
-        // Initialize indicator dots
-        updateIndicatorDots();
-    }
-    
-    // Pause auto rotation
-    function pauseAutoSlide() {
-        clearInterval(autoSlideInterval);
-    }
-    
-    // Bind events (only hover pause)
-    function bindEvents() {
-        // Mouse hover controls (pause on hover)
-        const container = document.querySelector('.slider-3d-container');
-        if (container) {
-            container.addEventListener('mouseenter', pauseAutoSlide);
-            container.addEventListener('mouseleave', startAutoSlide);
+// =========================================== //
+// ACCESSIBILITY IMPROVEMENTS
+// =========================================== //
+
+document.addEventListener('keydown', (e) => {
+    // Close modal with Escape
+    if (e.key === 'Escape') {
+        if (imageModal && imageModal.classList.contains('active')) {
+            closeModal();
         }
     }
     
-    // Wait for page load to initialize
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', initSlider);
-    } else {
-        setTimeout(initSlider, 1000);
+    // Navigate filter buttons with arrow keys
+    if (e.target.classList.contains('filter-btn')) {
+        const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
+        const currentIndex = filterButtons.indexOf(e.target);
+        
+        if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+            e.preventDefault();
+            const nextIndex = (currentIndex + 1) % filterButtons.length;
+            filterButtons[nextIndex].focus();
+        } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+            e.preventDefault();
+            const prevIndex = (currentIndex - 1 + filterButtons.length) % filterButtons.length;
+            filterButtons[prevIndex].focus();
+        }
     }
-}
-
-// Start the 3D slider
-initialize3DSlider();
+});
