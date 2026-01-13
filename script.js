@@ -4,16 +4,16 @@
 
 const portfolioItemsData = [
     { title: "Dynamic Motion Reel 2024", category: "motion", image: "images/motion-01.webm", type: "video", description: "advanced motion graphics techniques" },
-    { title: "Product Launch Animation", category: "motion", image: "images/motion-02.webm", type: "video", description: "Animated explainer video for tech product launch" },
-    { title: "Brand Identity Motion", category: "motion", image: "images/motion-03.webm", type: "video", description: "Logo animation and brand motion graphics package" },
+    { title: "Product Launch Animation", category: "motion", image: "images/motion-02.webm", type: "video", description: "Animated explainer video for tech product" },
+    { title: "Brand Identity Motion", category: "motion", image: "images/motion-03.webm", type: "video", description: "Logo animation and brand motion graphics" },
     { title: "Epic Boxing Match Animation", category: "motion", image: "images/motion-04.webm", type: "video", description: "Animated content for epic boxing match" },
     { title: "Typography in Motion", category: "motion", image: "images/motion-05.webm", type: "video", description: "Kinetic typography and text animation showcase" },
-    { title: "Fight Night", category: "motion", image: "images/motion-06.webm", type: "video", description: "Professional motion graphics for fight night event" },
+    { title: "Fight Night", category: "motion", image: "images/motion-06.webm", type: "video", description: " motion graphics for fight night event" },
     { title: "Retail Promotion Design", category: "promotional-flyer", image: "images/promo-01.webp", description: "promotional flyer for retail sale campaign" },
     { title: "Service Launch Campaign", category: "promotional-flyer", image: "images/promo-02.webp", description: "Professional flyer for new service introduction" },
     { title: "Exquisite-Design", category: "promotional-flyer", image: "images/promo-03.webp", description: "Motivational flyer design for resturant" },
     { title: "PREMIUM POP-UP SHOW", category: "promotional-flyer", image: "images/promo-04.webp", description: "Elegant flyer for premium pop-up show" },
-    { title: "Mobliz Empire", category: "promotional-flyer", image: "images/promo-05.webp", description: "Mobliz Empire Delivers an Explosive weekly showcase" },
+    { title: "Mobliz Empire", category: "promotional-flyer", image: "images/promo-05.webp", description: "Mobliz Empire friday rush" },
     { title: "Product Sale Campaign", category: "promotional-flyer", image: "images/promo-06.webp", description: "Vibrant promotional design for product sales" },
     { title: "Birthday Celebration", category: "birthday-flyer", image: "images/bday-01.webp", description: "Elegant invitation for birthday celebration" },
     { title: "Adults Party Invitation", category: "birthday-flyer", image: "images/bday-02.webp", description: "Colorful and fun birthday party flyer design" },
@@ -38,7 +38,7 @@ const portfolioItemsData = [
     { title: "Modern Business Logo", category: "logo", image: "images/logo-03.webp", description: "Geometric logo design for contemporary business" },
     { title: "Fashion Brand Logo", category: "logo", image: "images/logo-04.webp", description: "Elegant logo design for fashion brand identity" },
     { title: "Restaurant Branding", category: "logo", image: "images/logo-05.webp", description: "Appetizing logo design for restaurant business" },
-    { title: "Healthcare Identity", category: "logo", image: "images/logo-06.webp", description: "Trustworthy logo design for healthcare organization" }
+    { title: "Healthcare Identity", category: "logo", image: "images/logo-06.webp", description: " logo design for healthcare organization" }
 ];
 
 // =========================================== //
