@@ -3,7 +3,7 @@
 // =========================================== //
 
 const portfolioItemsData = [
-    { title: "Dynamic Motion Reel 2024", category: "motion", image: "images/motion-01.webm", type: "video", description: "Showcasing advanced motion graphics techniques" },
+    { title: "Dynamic Motion Reel 2024", category: "motion", image: "images/motion-01.webm", type: "video", description: "advanced motion graphics techniques" },
     { title: "Product Launch Animation", category: "motion", image: "images/motion-02.webm", type: "video", description: "Animated explainer video for tech product launch" },
     { title: "Brand Identity Motion", category: "motion", image: "images/motion-03.webm", type: "video", description: "Logo animation and brand motion graphics package" },
     { title: "Epic Boxing Match Animation", category: "motion", image: "images/motion-04.webm", type: "video", description: "Animated content for epic boxing match" },
@@ -21,7 +21,7 @@ const portfolioItemsData = [
     { title: "Neon Birthday Theme", category: "birthday-flyer", image: "images/bday-04.webp", description: "elegant invitation for 60th birthday celebration" },
     { title: "Modern Digital Invite", category: "birthday-flyer", image: "images/bday-05.webp", description: "Clean and modern digital birthday invitation" },
     { title: "Luxury Birthday Event", category: "birthday-flyer", image: "images/bday-06.webp", description: "Premium design for luxury birthday celebration" },
-    { title: "Club Night Event", category: "event-flyer", image: "images/event-01.webp", description: "invitation for tucute entertainment club night event" },
+    { title: "Club Night Event", category: "event-flyer", image: "images/event-01.webp", description: "invitation for tucute entertainment club night" },
     { title: "Amapiano Event", category: "event-flyer", image: "images/event-02.webp", description: "invitation for amapiano rule event" },
     { title: "POOL LAUNCH EVENT", category: "event-flyer", image: "images/event-03.webp", description: "invitation of 6years aniniversary pool launch" },
     { title: "FEST EVENT", category: "event-flyer", image: "images/event-04.webp", description: "Informative flyer for fest event" },
