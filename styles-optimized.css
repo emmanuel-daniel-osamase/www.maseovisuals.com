@@ -1,0 +1,234 @@
+
+/* =========================================== */
+/* PERFORMANCE OPTIMIZATIONS - ADD TO END */
+/* =========================================== */
+
+/* 1. Smooth Filter Transitions */
+.portfolio-item {
+    transition: opacity 0.3s cubic-bezier(0.23, 1, 0.32, 1), 
+                transform 0.3s cubic-bezier(0.23, 1, 0.32, 1) !important;
+}
+
+/* 2. Loading Skeletons */
+.portfolio-skeleton {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.skeleton-item {
+    background: var(--card-bg);
+    border-radius: 16px;
+    height: 300px;
+    position: relative;
+    overflow: hidden;
+    border: 1px solid var(--border-color);
+}
+
+.skeleton-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.05),
+        transparent
+    );
+    animation: skeleton-shimmer 1.5s infinite;
+}
+
+@keyframes skeleton-shimmer {
+    0% { left: -100%; }
+    100% { left: 100%; }
+}
+
+.media-placeholder {
+    width: 100%;
+    height: 240px;
+    background: var(--secondary-color);
+    border-radius: 16px 16px 0 0;
+}
+
+/* 3. Filter Button Loading State */
+.filter-btn.loading {
+    position: relative;
+    color: transparent !important;
+}
+
+.filter-btn.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 18px;
+    height: 18px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: button-spin 0.8s linear infinite;
+}
+
+@keyframes button-spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* 4. Active Filter Indicator */
+.filter-btn.active {
+    position: relative;
+    overflow: hidden;
+}
+
+.filter-btn.active::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 3px;
+    background: var(--gradient-primary);
+    border-radius: 0 0 4px 4px;
+}
+
+/* 5. Reduce Animations on Low-Power Devices */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* 6. Mobile Performance Optimizations */
+@media (max-width: 768px) {
+    /* Reduce 3D effects on mobile */
+    .portfolio-item:hover {
+        transform: translateY(-5px) !important;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2) !important;
+    }
+    
+    /* Reduce blur effects */
+    .portfolio-media::before {
+        opacity: 0.3 !important;
+    }
+    
+    /* Simplify slider effects */
+    .slider-card.prev,
+    .slider-card.next {
+        filter: blur(2px) brightness(0.9) !important;
+    }
+}
+
+/* 7. Optimize Compositing Layers */
+.portfolio-item,
+.slider-card,
+.principle,
+.skill-category {
+    isolation: isolate;
+    will-change: transform, opacity;
+}
+
+/* 8. Progressive Loading */
+img[loading="lazy"],
+video[loading="lazy"] {
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+img[loading="lazy"].loaded,
+video[loading="lazy"].loaded {
+    opacity: 1;
+}
+
+/* 9. Optimize Initial Paint */
+#portfolio-items:empty {
+    min-height: 600px;
+    position: relative;
+}
+
+/* 10. Optimize 3D Slider for Mobile */
+@media (max-width: 768px) {
+    .slider-card {
+        transform-style: flat;
+    }
+}
+
+
+/* Add this anywhere in your CSS */
+.portfolio-media img, 
+.portfolio-media video, 
+.card-3d-img, 
+.card-3d-video {
+    opacity: 1 !important;
+    visibility: visible !important;
+}
+
+
+/* =========================================== */
+/* FIX ABOUT ME PICTURE */
+/* =========================================== */
+
+/* Fix 1: About section image */
+.about-image-frame img.profile-image {
+    opacity: 1 !important;
+    visibility: visible !important;
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+/* Fix 2: Force image to show even if lazy loading fails */
+.about-image-frame {
+    position: relative;
+    overflow: hidden;
+}
+
+.about-image-frame::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--gradient-primary);
+    opacity: 0.1;
+    z-index: 0;
+}
+
+/* Fix 3: Ensure the image is loaded */
+.profile-image[src*="passport"] {
+    animation: fadeInImage 0.5s ease-in !important;
+}
+
+@keyframes fadeInImage {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Fix 4: Check if image has error */
+.profile-image:not([src]) {
+    background: var(--gradient-primary) !important;
+    min-height: 400px !important;
+}
+
+/* Fix 5: Mobile fix */
+@media (max-width: 768px) {
+    .profile-image {
+        min-height: 250px !important;
+    }
+}
+
+.slider-card {
+    transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
