@@ -67,7 +67,65 @@ const debounce = (func, wait) => {
     };
 };
 
-// Optimized Media Loader
+// =========================================== //
+// INSTANT FILTER OPTIMIZATION
+// =========================================== //
+
+let currentFilter = 'all';
+let isFiltering = false;
+let portfolioItems = [];
+
+function quickFilterPortfolio(filter) {
+    if (isFiltering || currentFilter === filter) return;
+    
+    console.log('Quick filtering to:', filter);
+    isFiltering = true;
+    currentFilter = filter;
+    
+    // Get all portfolio items
+    const items = document.querySelectorAll('.portfolio-item');
+    
+    if (items.length === 0) {
+        renderPortfolioItems(filter);
+        isFiltering = false;
+        return;
+    }
+    
+    // Animate filtering
+    items.forEach(item => {
+        const category = item.getAttribute('data-category');
+        const shouldShow = filter === 'all' || category === filter;
+        
+        if (shouldShow) {
+            item.style.display = 'block';
+            setTimeout(() => {
+                item.style.opacity = '1';
+                item.style.transform = 'translateY(0) scale(1)';
+            }, 50);
+        } else {
+            item.style.opacity = '0';
+            item.style.transform = 'translateY(20px) scale(0.95)';
+            setTimeout(() => {
+                item.style.display = 'none';
+            }, 300);
+        }
+    });
+    
+    // Update 3D slider
+    if (window.sliderControls && window.sliderControls.setCategory) {
+        window.sliderControls.setCategory(filter);
+    }
+    
+    // Reset flag
+    setTimeout(() => {
+        isFiltering = false;
+    }, 350);
+}
+
+// =========================================== //
+// PERFORMANCE LOADER
+// =========================================== //
+
 class PerformanceLoader {
     constructor() {
         this.mediaCache = new Map();
@@ -77,7 +135,6 @@ class PerformanceLoader {
     }
     
     preloadCriticalMedia() {
-        // Preload critical images
         const criticalImages = [
             'images/passport.jpg',
             'images/maseo-logo.png'
@@ -91,7 +148,6 @@ class PerformanceLoader {
             }
         });
         
-        // Preload first few portfolio items for instant slider
         const initialItems = portfolioItemsData.slice(0, 6);
         initialItems.forEach(item => {
             this.preloadMedia(item.image, item.type || 'image');
@@ -115,6 +171,44 @@ class PerformanceLoader {
         }
     }
     
+    lazyLoadMedia(element, src, type = 'image') {
+        return new Promise((resolve) => {
+            if (type === 'video') {
+                const video = document.createElement('video');
+                video.preload = 'metadata';
+                video.src = src;
+                video.muted = true;
+                video.playsInline = true;
+                video.style.opacity = '0';
+                video.style.transition = 'opacity 0.3s ease';
+                
+                video.onloadeddata = () => {
+                    video.style.opacity = '1';
+                    if (element) {
+                        element.innerHTML = '';
+                        element.appendChild(video);
+                    }
+                    resolve();
+                };
+            } else {
+                const img = new Image();
+                img.loading = 'lazy';
+                img.src = src;
+                img.style.opacity = '0';
+                img.style.transition = 'opacity 0.3s ease';
+                
+                img.onload = () => {
+                    img.style.opacity = '1';
+                    if (element) {
+                        element.innerHTML = '';
+                        element.appendChild(img);
+                    }
+                    resolve();
+                };
+            }
+        });
+    }
+    
     initializeVideoObserver() {
         if (this.videoObserver) return;
         
@@ -123,7 +217,6 @@ class PerformanceLoader {
                 const video = entry.target;
                 
                 if (entry.isIntersecting) {
-                    // Play video when in viewport
                     if (video.paused && video.readyState >= 3) {
                         video.play().catch(e => {
                             console.log('Video autoplay prevented:', e);
@@ -131,7 +224,6 @@ class PerformanceLoader {
                         this.playingVideos.add(video);
                     }
                 } else {
-                    // Pause video when out of viewport
                     if (!video.paused) {
                         video.pause();
                         this.playingVideos.delete(video);
@@ -163,10 +255,8 @@ const perfLoader = new PerformanceLoader();
 // =========================================== //
 
 document.addEventListener('DOMContentLoaded', () => {
-    // Preload critical media
     perfLoader.preloadCriticalMedia();
     
-    // Initialize all components
     initializePortfolio();
     initializeNavigation();
     initializeThemeToggle();
@@ -177,7 +267,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initialize3DSliderFixed();
     initializeScrollToTop();
     
-    // Initialize video observer for autoplay
     setTimeout(() => {
         perfLoader.initializeVideoObserver();
         observePortfolioVideos();
@@ -189,9 +278,6 @@ document.addEventListener('DOMContentLoaded', () => {
 // =========================================== //
 
 function initializeMajesticAnimations() {
-    // Hero section already has CSS animations
-    
-    // Initialize scroll animations for other sections
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
@@ -199,7 +285,6 @@ function initializeMajesticAnimations() {
                 if (!target.classList.contains('jawdropping-animated')) {
                     target.classList.add('jawdropping-animated');
                     
-                    // Stagger animations for children
                     if (target.classList.contains('stagger-children')) {
                         const children = target.children;
                         Array.from(children).forEach((child, index) => {
@@ -209,7 +294,6 @@ function initializeMajesticAnimations() {
                         });
                     }
                     
-                    // Special handling for filter buttons
                     if (target.classList.contains('portfolio-filters')) {
                         const buttons = target.querySelectorAll('.filter-btn');
                         buttons.forEach((btn, index) => {
@@ -226,7 +310,6 @@ function initializeMajesticAnimations() {
         rootMargin: '50px 0px'
     });
     
-    // Observe all animatable elements
     const selectors = [
         '.page-header',
         '.portfolio-filters',
@@ -254,7 +337,6 @@ function initializeMajesticAnimations() {
         });
     });
     
-    // Smooth parallax for hero shapes
     const parallaxScroll = rafThrottle(() => {
         const scrolled = window.pageYOffset;
         const shapes = document.querySelectorAll('.floating-shape');
@@ -269,7 +351,7 @@ function initializeMajesticAnimations() {
 }
 
 // =========================================== //
-// PORTFOLIO VIDEO AUTOPLAY - FIXED
+// PORTFOLIO VIDEO AUTOPLAY
 // =========================================== //
 
 function observePortfolioVideos() {
@@ -278,16 +360,13 @@ function observePortfolioVideos() {
             const video = entry.target;
             
             if (entry.isIntersecting) {
-                // Play video when in viewport
                 if (video.paused && video.readyState >= 3) {
                     video.play().catch(e => {
                         console.log('Portfolio video autoplay prevented:', e);
-                        // Add play button overlay for manual play
                         addVideoPlayOverlay(video);
                     });
                 }
             } else {
-                // Pause video when out of viewport
                 if (!video.paused) {
                     video.pause();
                 }
@@ -299,7 +378,6 @@ function observePortfolioVideos() {
         threshold: 0.3
     });
     
-    // Observe all portfolio videos
     document.querySelectorAll('.portfolio-media video').forEach(video => {
         videoObserver.observe(video);
     });
@@ -344,7 +422,7 @@ function addVideoPlayOverlay(video) {
 }
 
 // =========================================== //
-// FIXED 3D CARD SLIDER - CORRECT CATEGORIES
+// FIXED 3D CARD SLIDER
 // =========================================== //
 
 function initialize3DSliderFixed() {
@@ -366,7 +444,6 @@ function initialize3DSliderFixed() {
         'logo': "Strategic brand identity, conveying core values and creating lasting impressions."
     };
     
-    // Get correct category tag
     function getCategoryTag(category) {
         const tags = {
             'motion': 'Motion Graphics',
@@ -379,7 +456,6 @@ function initialize3DSliderFixed() {
         return tags[category] || 'Design';
     }
     
-    // Get items for current category
     function getCurrentCategoryItems() {
         if (currentCategory === 'all') {
             return portfolioItemsData;
@@ -387,7 +463,6 @@ function initialize3DSliderFixed() {
         return portfolioItemsData.filter(item => item.category === currentCategory);
     }
     
-    // Create cards for current category
     function createCards() {
         sliderItems = getCurrentCategoryItems();
         if (sliderItems.length === 0) {
@@ -397,7 +472,6 @@ function initialize3DSliderFixed() {
         
         sliderTrack.innerHTML = '';
         
-        // Handle edge cases for small arrays
         const indices = [];
         if (sliderItems.length === 1) {
             indices.push(0, 0, 0);
@@ -425,7 +499,6 @@ function initialize3DSliderFixed() {
             card.dataset.position = positionIndex;
             card.dataset.category = item.category;
             
-            // Preload this media
             perfLoader.preloadMedia(item.image, item.type || 'image');
             
             card.innerHTML = `
@@ -448,15 +521,11 @@ function initialize3DSliderFixed() {
             
             sliderTrack.appendChild(card);
             
-            // Observe video if present
             setTimeout(() => {
                 const media = card.querySelector(item.type === 'video' ? '.card-3d-video' : '.card-3d-img');
-                if (media && item.type === 'video') {
-                    // Add to video observer for autoplay
-                    if (positionIndex === 1) { // Only autoplay active card
-                        media.setAttribute('autoplay', '');
-                        media.setAttribute('loop', '');
-                    }
+                if (media && item.type === 'video' && positionIndex === 1) {
+                    media.setAttribute('autoplay', '');
+                    media.setAttribute('loop', '');
                 }
             }, 100);
         });
@@ -556,7 +625,6 @@ function initialize3DSliderFixed() {
             if (descEl) descEl.textContent = categoryDescriptions[item.category] || "Professional design work showcasing creativity and attention to detail.";
             if (categoryEl) categoryEl.textContent = getCategoryTag(item.category);
             
-            // Update media
             const mediaContainer = card.querySelector('.card-media');
             if (mediaContainer) {
                 const existingMedia = mediaContainer.querySelector('.card-3d-img, .card-3d-video');
@@ -564,7 +632,6 @@ function initialize3DSliderFixed() {
                     existingMedia.remove();
                 }
                 
-                // Preload new media
                 perfLoader.preloadMedia(item.image, item.type || 'image');
                 
                 if (item.type === 'video') {
@@ -574,7 +641,7 @@ function initialize3DSliderFixed() {
                     video.muted = true;
                     video.playsInline = true;
                     video.preload = 'metadata';
-                    if (position === 1) { // Autoplay only active card
+                    if (position === 1) {
                         video.setAttribute('autoplay', '');
                         video.setAttribute('loop', '');
                     }
@@ -599,7 +666,6 @@ function initialize3DSliderFixed() {
         const dots = document.querySelectorAll('.indicator-dots .dot');
         const totalItems = Math.min(sliderItems.length, 4);
         
-        // Update dot count
         const indicatorDots = document.querySelector('.indicator-dots');
         if (indicatorDots.children.length !== totalItems) {
             indicatorDots.innerHTML = '';
@@ -610,7 +676,6 @@ function initialize3DSliderFixed() {
                 indicatorDots.appendChild(dot);
             }
         } else {
-            // Update active dot
             dots.forEach((dot, index) => {
                 dot.classList.remove('active');
                 if (index === currentIndex % totalItems) {
@@ -637,7 +702,6 @@ function initialize3DSliderFixed() {
                 setTimeout(startAutoSlide, 3000);
             }, { passive: true });
             
-            // Swipe support for mobile
             let touchStartX = 0;
             let touchEndX = 0;
             
@@ -664,7 +728,6 @@ function initialize3DSliderFixed() {
             }
         }
         
-        // Click handler for slider cards
         document.addEventListener('click', (e) => {
             const card = e.target.closest('.slider-card.active');
             if (card) {
@@ -684,7 +747,6 @@ function initialize3DSliderFixed() {
     startAutoSlide();
     bindEvents();
     
-    // Expose controls for filter buttons - FIXED
     window.sliderControls = {
         next: slideNext,
         prev: slidePrev,
@@ -708,7 +770,6 @@ function initializeScrollToTop() {
     scrollButton.setAttribute('aria-label', 'Scroll to top');
     document.body.appendChild(scrollButton);
     
-    // Show/hide button based on scroll position
     const toggleScrollButton = () => {
         if (window.pageYOffset > 500) {
             scrollButton.classList.add('visible');
@@ -717,7 +778,6 @@ function initializeScrollToTop() {
         }
     };
     
-    // Scroll to top when clicked
     scrollButton.addEventListener('click', () => {
         window.scrollTo({
             top: 0,
@@ -725,20 +785,17 @@ function initializeScrollToTop() {
         });
     });
     
-    // Listen for scroll events
     window.addEventListener('scroll', debounce(toggleScrollButton, 100));
-    
-    // Initial check
     toggleScrollButton();
 }
 
 // =========================================== //
-// PORTFOLIO FUNCTIONS - FIXED FILTER BUTTONS
+// OPTIMIZED PORTFOLIO FUNCTIONS
 // =========================================== //
 
 function initializePortfolio() {
     renderPortfolioItems('all');
-    setupFilterButtons(); // CRITICAL: This was missing
+    setupFilterButtons();
     setupImageModal();
 }
 
@@ -749,22 +806,11 @@ function createPortfolioItem(item) {
     
     const categoryTag = getCategoryTagFixed(item.category);
     
-    let mediaElement;
-    if (item.type === 'video') {
-        mediaElement = `
-            <video src="${item.image}" muted playsinline class="scroll-animate-video" preload="metadata" loop>
-                Your browser does not support video.
-            </video>
-        `;
-        perfLoader.preloadMedia(item.image, 'video');
-    } else {
-        mediaElement = `<img src="${item.image}" alt="${item.title}" class="scroll-animate-image" loading="lazy">`;
-        perfLoader.preloadMedia(item.image, 'image');
-    }
-
     div.innerHTML = `
         <div class="portfolio-media">
-            ${mediaElement}
+            ${item.type === 'video' 
+                ? `<video src="${item.image}" muted playsinline class="scroll-animate-video" preload="metadata" loop loading="lazy"></video>`
+                : `<img src="${item.image}" alt="${item.title}" class="scroll-animate-image" loading="lazy">`}
             <div class="portfolio-overlay">
                 <button class="view-project-btn" data-image="${item.image}" data-type="${item.type || 'image'}" data-title="${item.title}">
                     <i class="fas fa-expand"></i>
@@ -785,7 +831,6 @@ function createPortfolioItem(item) {
     return div;
 }
 
-// FIXED: Correct category tags for all items
 function getCategoryTagFixed(category) {
     const tags = {
         'motion': 'Motion Graphics',
@@ -815,7 +860,6 @@ function renderPortfolioItems(filter = 'all') {
         const element = createPortfolioItem(item);
         fragment.appendChild(element);
         
-        // Preload next few items
         if (index < 6) {
             perfLoader.preloadMedia(item.image, item.type || 'image');
         }
@@ -823,149 +867,56 @@ function renderPortfolioItems(filter = 'all') {
     
     portfolioContainer.appendChild(fragment);
     
-    // Re-observe videos for autoplay
     setTimeout(observePortfolioVideos, 200);
+    initializePortfolioAnimations();
+}
+
+function initializePortfolioAnimations() {
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                const target = entry.target;
+                if (!target.classList.contains('jawdropping-animated')) {
+                    target.classList.add('jawdropping-animated');
+                }
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.portfolio-item').forEach(item => {
+        observer.observe(item);
+    });
 }
 
 // =========================================== //
-// FIXED FILTER BUTTONS FUNCTION - WORKING PROPERLY
+// OPTIMIZED FILTER BUTTONS
 // =========================================== //
 
 function setupFilterButtons() {
     const filterButtons = document.querySelectorAll('.filter-btn');
-    const portfolioContainer = document.getElementById('portfolio-items');
     
-    if (!filterButtons.length || !portfolioContainer) {
-        console.error('Filter buttons or portfolio container not found');
-        return;
-    }
+    if (!filterButtons.length) return;
     
     filterButtons.forEach(btn => {
         btn.addEventListener('click', function(e) {
             e.preventDefault();
             e.stopPropagation();
             
-            console.log('Filter button clicked:', this.dataset.filter);
+            if (this.classList.contains('active') || isFiltering) return;
             
-            // Remove active class from all buttons
+            console.log('Filter clicked:', this.dataset.filter);
+            
             filterButtons.forEach(b => {
                 b.classList.remove('active');
-                b.disabled = false;
             });
             
-            // Add active class to clicked button
             this.classList.add('active');
-            this.disabled = true;
             
-            // Get filter value
-            const filter = this.dataset.filter;
-            console.log('Filtering to:', filter);
-            
-            // Update portfolio grid IMMEDIATELY
-            updatePortfolioGrid(filter);
-            
-            // Update 3D slider if it exists
-            if (window.sliderControls && window.sliderControls.setCategory) {
-                console.log('Updating slider category to:', filter);
-                window.sliderControls.setCategory(filter);
-            }
-            
-            // Remove loading state after a short delay
-            setTimeout(() => {
-                this.disabled = false;
-            }, 300);
-            
-            // Optional: Smooth scroll to portfolio section if needed
-            const portfolioSection = document.getElementById('work-section');
-            if (portfolioSection && window.innerWidth < 768) {
-                const rect = portfolioSection.getBoundingClientRect();
-                if (rect.top < 0 || rect.bottom > window.innerHeight) {
-                    setTimeout(() => {
-                        portfolioSection.scrollIntoView({ 
-                            behavior: 'smooth', 
-                            block: 'start' 
-                        });
-                    }, 100);
-                }
-            }
+            quickFilterPortfolio(this.dataset.filter);
         });
     });
 }
 
-// =========================================== //
-// UPDATED PORTFOLIO GRID FUNCTION
-// =========================================== //
-
-function updatePortfolioGrid(filter = 'all') {
-    const portfolioContainer = document.getElementById('portfolio-items');
-    if (!portfolioContainer) return;
-    
-    console.log('Updating portfolio grid with filter:', filter);
-    
-    // Clear current items
-    portfolioContainer.innerHTML = '';
-    
-    // Get filtered items
-    let itemsToShow = portfolioItemsData;
-    if (filter !== 'all') {
-        itemsToShow = portfolioItemsData.filter(item => item.category === filter);
-    }
-    
-    console.log('Items to show:', itemsToShow.length);
-    
-    // Create and append new items
-    const fragment = document.createDocumentFragment();
-    
-    itemsToShow.forEach((item, index) => {
-        const element = createPortfolioItem(item);
-        element.style.animationDelay = `${index * 0.05}s`;
-        fragment.appendChild(element);
-        
-        // Preload next few items
-        if (index < 3) {
-            perfLoader.preloadMedia(item.image, item.type || 'image');
-        }
-    });
-    
-    portfolioContainer.appendChild(fragment);
-    
-    // Re-initialize animations for new items
-    setTimeout(() => {
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const target = entry.target;
-                    if (!target.classList.contains('jawdropping-animated')) {
-                        target.classList.add('jawdropping-animated');
-                    }
-                }
-            });
-        }, { threshold: 0.1 });
-        
-        document.querySelectorAll('.portfolio-item').forEach(item => {
-            observer.observe(item);
-        });
-        
-        // Re-observe videos for autoplay
-        observePortfolioVideos();
-    }, 100);
-}
-
-// =========================================== //
-// UPDATED RENDER PORTFOLIO FUNCTION
-// =========================================== //
-
-function renderPortfolioItems(filter = 'all') {
-    updatePortfolioGrid(filter);
-    
-    // Also ensure the correct filter button is active
-    document.querySelectorAll('.filter-btn').forEach(btn => {
-        btn.classList.remove('active');
-        if (btn.dataset.filter === filter) {
-            btn.classList.add('active');
-        }
-    });
-}
 // =========================================== //
 // NAVIGATION
 // =========================================== //
@@ -1117,7 +1068,7 @@ function initializeTypewriter() {
 }
 
 // =========================================== //
-// CONTACT FORM - IMPROVED ERROR HANDLING
+// CONTACT FORM
 // =========================================== //
 
 function initializeContactForm() {
@@ -1137,7 +1088,6 @@ function initializeContactForm() {
         const submitBtn = this.querySelector('button[type="submit"]');
         const originalText = submitBtn.innerHTML;
         
-        // Validation
         const name = this.querySelector('#name').value.trim();
         const email = this.querySelector('#email').value.trim();
         const projectType = this.querySelector('#project-type').value;
@@ -1183,7 +1133,6 @@ function initializeContactForm() {
         }
     });
     
-    // Email validation function
     function isValidEmail(email) {
         const re = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
         return re.test(email);
@@ -1321,7 +1270,7 @@ function closeModal() {
 }
 
 // =========================================== //
-// NOTIFICATION - IMPROVED
+// NOTIFICATION
 // =========================================== //
 
 function showNotification(title, message, icon) {
@@ -1367,7 +1316,7 @@ function showNotification(title, message, icon) {
 }
 
 // =========================================== //
-// PARTICLES - OPTIMIZED
+// PARTICLES
 // =========================================== //
 
 function initializeParticles() {
@@ -1462,14 +1411,12 @@ window.addEventListener('beforeunload', () => {
 // =========================================== //
 
 document.addEventListener('keydown', (e) => {
-    // Close modal with Escape
     if (e.key === 'Escape') {
         if (imageModal && imageModal.classList.contains('active')) {
             closeModal();
         }
     }
     
-    // Navigate filter buttons with arrow keys
     if (e.target.classList.contains('filter-btn')) {
         const filterButtons = Array.from(document.querySelectorAll('.filter-btn'));
         const currentIndex = filterButtons.indexOf(e.target);
