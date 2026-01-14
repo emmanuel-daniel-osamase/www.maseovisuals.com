@@ -35,7 +35,7 @@ const portfolioItemsData = [
     { title: "special guest", category: "club-flyer", image: "images/club-06.webp", description: "invitation for fun night" },
     { title: "Tech Startup Identity", category: "logo", image: "images/logo-01.webp", description: "Minimalist logo design for technology startup" },
     { title: "Creative Agency Branding", category: "logo", image: "images/logo-02.webp", description: "Handcrafted logo for creative design agency" },
-    { title: "Modern Business Logo", category: "logo", image: "images/logo-03.webp", description: "Geometric logo design for contemporary business" },
+    { title: "Modern Business Logo", category: "logo", image: "images/logo-03.webp", description: "Geometric logo design for businesses" },
     { title: "Fashion Brand Logo", category: "logo", image: "images/logo-04.webp", description: "Elegant logo design for fashion brand identity" },
     { title: "Restaurant Branding", category: "logo", image: "images/logo-05.webp", description: "Appetizing logo design for restaurant business" },
     { title: "Healthcare Identity", category: "logo", image: "images/logo-06.webp", description: " logo design for healthcare organization" }
