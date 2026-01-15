@@ -556,3 +556,14 @@ video[loading="lazy"].loaded {
 .portfolio-item-content {
     overflow: hidden !important;
 }
+
+
+
+/* PC FIX - ADD THIS AT THE VERY END OF YOUR CSS */
+@media (min-width: 1025px) {
+    .portfolio-item-content * {
+        max-width: 100% !important;
+        overflow: visible !important;
+    }
+}
+/* End of Comprehensive Mobile Text Readability Fix */
